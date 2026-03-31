@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гольф‑клуб</title>
+
+    <!-- для названия -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: #1a3b2a;
+            line-height: 1.5;
+            background-color: #FCF7F4;
+            font-size: 1.3rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ----- общие стили для заголовков ----- */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: #1a3b2a;
+            font-family: 'Kaisei Decol', serif;
+            line-height: 1.2;
+        }
+
+        .section-title--with-line {
+            border-bottom: 2px solid #1a3b2a;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .section-title--with-margin {
+            margin-bottom: 15px;
+        }
+
+        /* --------- одна кнопка для всех --------- */
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 30px;
+            padding: 10px 25px;
+            background-color: white;
+            color: #1a3b2a;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border: 1.5px solid #1a3b2a;
+            border-radius: 40px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            background-color: #1a3b2a;
+            color: white;
+        }
+
+        .btn-outline svg {
+            transition: transform 0.2s ease;
+        }
+
+        .btn-outline:hover svg {
+            transform: translateX(5px);
+        }
+
+        /* --------- шапка --------- */
+        .navbar {
+            padding: 12px 0;
+            border-bottom: 1px solid #1a3b2a;
+            background-color: #FCF7F4;
+            width: 100%;
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 550;        
+            letter-spacing: -0.5px;
+            color: #1a3b2a;
+            text-decoration: none;
+            font-family: 'Kaisei Decol', serif;
+        }
+
+        /* --------- навигация --------- */
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            color:#1a3b2a;
+            background-color: white; 
+            border: 2px solid #1a3b2a;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #1a3b2a;
+            color: white;
+        }
+
+        /* --------- поиск --------- */
+        .search {
+            width: 50%;
+            padding: 10px;
+        }
+
+        .search input {
+            width: 70%;
+            padding: 8px 12px;
+            border: 1px solid #1a3b2a;
+            border-radius: 20px 0 0 20px;
+            outline: none;
+        }
+
+        .search button {
+            width: 28%;
+            padding: 8px 0;
+            background: #1a3b2a;
+            color: white;
+            border: 1px solid #1a3b2a;
+            border-radius: 0 20px 20px 0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .search button:hover {
+            background: white;
+            color: #1a3b2a;
+            border-color: #1a3b2a;
+        }
+
+        /* --------- баннер --------- */
+        .hero {
+            position: relative;
+            height: 80vh;             
+            min-height: 550px;
+            background-image: url('https://imperialgarden.ru/upload/iblock/a4d/nnowmu6jpc5pvjeptbsabhb57k0km1kl.webp');
+            background-size: cover;
+            background-position: center 30%;
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            transform: translateY(-50%);
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            max-width: 600px;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: white;
+            font-family: 'Kaisei Decol', serif;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+        /* --------- история (2 колонки) --------- */
+        .two-columns {
+            padding: 40px 0;
+        }
+
+        .two-columns-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1300px;
+            gap: 70px;
+        }
+
+        .two-columns .container {
+        max-width: 1300px;
+        padding: 0 20px;
+        }
+
+        /* --------------карточки 3 штуки------------- */
+         .bg-white { 
+            background-color: #fff; 
+         }
+
+         .bg-pale { 
+            background-color: #FCF7F4; 
+         }
+
+         .wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+         }
+
+         .p-0 { padding: 0 !important; }
+         .pt-4 { padding-top: 1.5rem; }
+         .mt-0 { margin-top: 0 !important; }
+         .mt-4 { margin-top: 1.5rem; }
+         .mx-auto { margin-left: auto; margin-right: auto; }
+
+         .content p {
+            font-family: 'Fors Regular', sans-serif;
+            line-height: 1.4;
+            color: #4f4f4f;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+         }
+         .content p:last-child { margin-bottom: 0; }
+
+         .title-section__title h2 {
+            font-family: 'Fors Regular', serif;
+            text-transform: uppercase;
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #335126;
+            letter-spacing: 0.02em;
+            margin-bottom: 10px;
+         }
+
+         @media (max-width: 1279px) { 
+            .title-section__title h2 { font-size: 2rem; } 
+         }
+         @media (max-width: 767px) { 
+            .title-section__title h2 { font-size: 1.6rem; } 
+         }
+
+         .item-media__wrap {
+            display: flex;
+            min-height: 480px;
+            overflow: hidden;
+         }
+
+         @media (max-width: 1023px) { 
+            .item-media__wrap { 
+               flex-wrap: wrap;
+               min-height: auto; 
+            } 
+         }
+
+         .item-media__media {
+            display: block;
+            flex: none;
+            width: 50%;
+            overflow: hidden;
+            height: 480px;
+         }
+
+         .item-media--sm-media .item-media__media { 
+            width: 44%; 
+            height: 480px;
+         }
+
+         @media (max-width: 1023px) { 
+            .item-media__media,
+            .item-media--sm-media .item-media__media { 
+               width: 100%; 
+               height: 320px; 
+            } 
+         }
+
+         @media (max-width: 767px) { 
+            .item-media__media,
+            .item-media--sm-media .item-media__media { 
+               height: 250px; 
+            } 
+         }
+
+         .item-media__img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+         }
+
+         .item-media__card {
+            display: flex;
+            align-items: center;
+            width: 50%;
+            padding: 2rem 3rem;
+            height: 480px; 
+         }
+
+         .item-media--sm-media .item-media__card { 
+            width: 56%; 
+            height: 480px;
+         }
+
+         @media (max-width: 1279px) { 
+            .item-media__card,
+            .item-media--sm-media .item-media__card { 
+               padding: 1.8rem 2.2rem; 
+            } 
+         }
+
+         @media (max-width: 1023px) { 
+            .item-media__card,
+            .item-media--sm-media .item-media__card { 
+               width: 100%; 
+               height: auto;
+               min-height: 280px;
+               padding: 1.8rem; 
+            } 
+         }
+
+         @media (max-width: 767px) { 
+            .item-media__card,
+            .item-media--sm-media .item-media__card { 
+               padding: 1.5rem;
+               min-height: 250px; 
+            } 
+         }
+
+         .item-media__inner-card { 
+            width: 100%;
+         }
+
+         .item-media--reverse .item-media__wrap { 
+            flex-direction: row-reverse; 
+         }
+
+         .item-media--reverse .item-media__card { 
+            justify-content: flex-end; 
+         }
+
+         .bullet-icon {
+            width: 40px; 
+            height: 40px;
+            margin-right: 8px; 
+            vertical-align: middle;
+            display: inline-block;
+         }
+
+        /* --------- услуги (2 карточки) --------- */
+        .services-section {
+            padding: 60px 0;
+            background-color: #FCF7F4;
+        }
+
+        .services-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        /* --------- услуги сетка --------- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* --------- услуги карточка --------- */ 
+        .service-card {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e0e9e0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-card__image img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .service-card__content {
+            padding: 25px 25px 30px;
+        }
+        
+        .service-card__content .title-section__title {
+            margin-bottom: 20px;
+        }
+
+        .service-card__content .content {
+            margin-bottom: 30px;
+        }
+
+        .service-card__content .btn-outline {
+            margin-top: 0;
+        }
+
+        /* --------- отзывы --------- */
+        .testimonials-section {
+            padding: 60px 0;
+            background-image: url('images/golf_course4.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border: 1px solid #e0e9e0;
+            border-radius: 20px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 800px) {
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .testimonial-card .title-section__title {
+            margin-bottom: 15px;
+        }
+
+        /* --------- подвал --------- */
+        .footer {
+            margin-top: 100px;
+        }
+
+        /* зеленка с лого */
+        .footer-line {
+            border-top: 1px solid #1a3b2a;
+            padding: 15px 0 15px;
+            text-align: center;
+            background-color: white;
+        }
+
+        .footer-line .footer-logo {
+            font-family: 'Kaisei Decol', serif;
+            font-size: 2rem;
+            font-weight: 550;
+            letter-spacing: -0.5px;
+            color: #1a3b2a;
+            text-decoration: none;
+            line-height: 1.2;
+            display: inline-block;
+        }
+
+        .footer-green {
+            background: #1a3b2a;
+            padding: 30px 0 25px;
+        }
+
+        /* кружки в подвале */
+        .footer-green .nav-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .footer-green .nav-links a {
+            color: white;
+            background: transparent;
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: 0.2s;
+            border: 1px solid white;
+        }
+
+        .footer-green .nav-links a:hover,
+        .footer-green .nav-links a.active {
+            background: white;
+            color: #1a3b2a;
+            border-color: white;
+        }
+
+        /* соц сети */
+        .footer-social {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 20px 0 15px;
+        }
+
+        .social-link img {
+            filter: brightness(0) invert(1);
+            transition: opacity 0.2s;
+        }
+
+        .social-link img:hover {
+            opacity: 0.8;
+        }
+
+        .footer-green p {
+            text-align: center;
+            margin: 5px 0;
+            color: #c9e8c0;
+            font-size: 0.95rem;
+        }
+
+        /* --------- мобилка --------- */
+        @media (max-width: 900px) {
+            .hero { height: 60vh; }
+            .services-grid { grid-template-columns: 1fr; gap: 30px; }
+            .services-header { 
+                flex-direction: column; 
+                align-items: start; 
+                gap: 15px; 
+            }
+            .btn-outline {
+                font-size: 1.2rem;
+                padding: 12px 25px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar .container { 
+                flex-direction: column; 
+                gap: 10px; 
+            }
+            .nav-links { 
+                gap: 1.2rem; 
+                flex-wrap: wrap; 
+                justify-content: center; 
+            }
+            .footer-green .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<!------------ шапка ------------->
+<nav class="navbar">
+    <div class="container">
+        <a href="#" class="logo">◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br>гольф-клуб</a>
+
+        <div class="nav-links">
+            <a href="#" class="active">главная</a>
+            <a href="About_us.html">о наc</a>
+            <a href="Services.html">услуги</a>
+            <a href="Golf_course.html">поле</a>
+            <a href="Contacts.html">контакты</a>
+            <a href="Member_Area.html">личный кабинет</a>
+        </div>
+    </div>
+</nav>
+
+<!------------- поиск ----------->
+<div class="search">
+    <form action="/search" method="get">
+        <input type="text" name="query" placeholder="Поиск...">
+        <button type="submit">Искать</button>
+    </form>
+</div>
+<!------------ баннер ------------->
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">
+            ОТКРЫТИЕ <br> СЕЗОНА № 12 <br> 2026 год
+        </h1>
+    </div>
+</section>
+
+<!------- колонки ------------>
+<div class="two-columns">
+    <div class="container">
+        <div class="two-columns-grid">
+
+            <div>
+                <p>Откройте для себя мир гольфа на настоящем чемпионском поле клуба, <b> входящего в ТОП-5 ведущих гольф-клубов России. <br><br> Гольф-клуб "ПРОПОРЦИЯ" </b> — уникальное место с 15-летней историей и лучшим в России 19-луночным гольф-полем. Мы предлагаем гостям широчайшие возможности для получения положительных эмоций от этой игры.</p>
+            </div> 
+            <div>
+                <p>Для Вас: <br> ✓ игра на чемпионском гольф-поле <br>✓ игра на гольф-симуляторе круглый год <br> ✓ корпоративные турниры и командные соревнования <br><br></p>
+                <p><b>Гольф в "ПРОПОРЦИЯ"</b> – не просто игра, это возможность насладиться природой, побыть наедине с собой и поддержать хорошую физическую форму. <b>Добавьте в свою жизнь новых эмоций!</b></p>
+            </div>
+            
+        </div>
+    </div>
+</div> 
+
+<!-----------карточки 3 штуки------------>
+<section class="bg-white">
+    <div class="wrapper">
+        <div class="p-0">
+            <div class="item-media item-media--sm-media item-media--reverse">
+                <div class="item-media__wrap">
+                    <div class="item-media__media">
+                        <img class="item-media__img" src="images/3_golf_icon/golf_photo1.jpg">
+                    </div>
+                    <div class="item-media__card">
+                        <div class="item-media__inner-card">
+                            <div class="title-section">
+                                <div class="title-section__title">
+                                    <h2>Гольф для новичков</h2>
+                                </div>
+                            </div>
+                            <div class="content">
+                                <p><img class="bullet-icon" src="images/3_golf_icon/golf_icon1.svg"> Обучение в академии с персональным тренером</p>
+                                <p><img class="bullet-icon" src="images/3_golf_icon/golf_icon2.svg"> Отдельная тренировочная секция</p>
+                                <p><img class="bullet-icon" src="images/3_golf_icon/golf_icon3.svg"> Стартовые пакеты с арендой оборудования</p>
+
+                                <a href="Services.html?filter=beginner" class="btn-outline">
+                                    Все для новичков
+                                    <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+                                        <path d="M9.5 1L14 6M14 6L9.5 11M14 6L1 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+<section class="bg-pale">
+    <div class="wrapper">
+        <div class="p-0">
+            <div class="item-media item-media--sm-media">
+                <div class="item-media__wrap">
+                    <div class="item-media__media">
+                        <img class="item-media__img" src="images/3_golf_icon/golf_photo2.jpg">
+                    </div>
+                    <div class="item-media__card">
+                        <div class="item-media__inner-card">
+                            <div class="title-section">
+                                <div class="title-section__title">
+                                    <h2>Гольф для опытных</h2>
+                                </div>
+                            </div>
+                            <div class="content">
+                                <p><img class="bullet-icon" src="images/3_golf_icon/golf_icon4.svg"> Тренировки на симуляторах с анализом ударов</p>
+                                <p><img class="bullet-icon" src="images/3_golf_icon/golf_icon5.svg"> Участие в любительских турнирах</p>
+                                <p><img class="bullet-icon" src="images/3_golf_icon/golf_icon6.svg"> Возможность оттачивать мастерство</p>
+
+                                <a href="Services.html?filter=experienced" class="btn-outline">
+                                    Все для опытных
+                                    <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+                                        <path d="M9.5 1L14 6M14 6L9.5 11M14 6L1 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="bg-white">
+    <div class="wrapper">
+        <div class="p-0">
+            <div class="item-media item-media--sm-media item-media--reverse">
+                <div class="item-media__wrap">
+                    <div class="item-media__media">
+                        <img class="item-media__img" src="images/3_golf_icon/golf_photo3.jpg">
+                    </div>
+                    <div class="item-media__card">
+                        <div class="item-media__inner-card">
+                            <div class="title-section">
+                                <div class="title-section__title">
+                                    <h2>Гольф для профессионалов</h2>
+                                </div>
+                            </div>
+                            <div class="content">
+                                <p><img class="bullet-icon" src="images/3_golf_icon/golf_icon7.svg"> 19-луночное поле международного уровня</p>
+                                <p><img class="bullet-icon" src="images/3_golf_icon/golf_icon5.svg"> Открытые турниры «Кубок ПРОПОРЦИИ»</p>
+                                <p><img class="bullet-icon" src="images/3_golf_icon/golf_icon8.svg"> Доступ к закрытым мероприятиям клуба</p>
+
+                                <a href="Services.html?filter=pro" class="btn-outline">
+                                    Все для профессионалов
+                                    <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+                                        <path d="M9.5 1L14 6M14 6L9.5 11M14 6L1 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!----------- услуги -------->
+<section class="services-section">
+    <div class="container">
+
+        <div class="services-header">
+            <h2 class="section-title section-title--with-line">Весенние хиты</h2>
+            <a href="Services.html" class="btn-outline">
+                Все услуги
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+                    <path d="M9.5 1L14 6M14 6L9.5 11M14 6L1 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+            </a>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-card__image">
+                    <img src="https://i.pinimg.com/736x/50/2d/f7/502df798cb47281893363028996c003e.jpg" alt="8 марта.">
+                </div>
+                <div class="service-card__content">
+                    <div class="title-section__title">
+                        <h2>Международный женский день</h2>
+                    </div>
+                    <div class="content">
+                        Позволит прекрасным дамам в течение всего марта насладиться возможностями комплекса, приготовленных специально для вас.
+                    </div>
+                    <a href="#" class="btn-outline">
+                        Подробнее
+                        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+                            <path d="M9.5 1L14 6M14 6L9.5 11M14 6L1 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card__image">
+                    <img src="https://i.pinimg.com/1200x/8f/11/f8/8f11f8cca069980184e8c5ab5aba671e.jpg" alt="Семья">
+                </div>
+                <div class="service-card__content">
+                    <div class="title-section__title">
+                        <h2>Семейные майские праздники</h2>
+                    </div>
+                    <div class="content">
+                        В "Проропции" вашим детям не придется скучать! К услугам наших гостей насыщенная развлекательная программа и многое другое.
+                    </div>
+                    <a href="#" class="btn-outline">
+                        Подробнее
+                        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+                            <path d="M9.5 1L14 6M14 6L9.5 11M14 6L1 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!---------отзывы--------->
+<section class="testimonials-section">
+    <div class="container">
+        <h2 class="section-title section-title--with-line">Нас выбирают</h2>
+        <div class="testimonials-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="testimonial-card">
+                <div class="title-section__title">
+                    <h2 style="font-size: 1.4rem;">победитель турнира 2025</h2>
+                </div>
+                <div class="content">
+                    <p>«Лучшее поле во Владимирской области. Каждый год приезжаю сюда играть, всегда отличное состояние»</p>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="title-section__title">
+                    <h2 style="font-size: 1.4rem;">компания «УланИнвест»</h2>
+                </div>
+                <div class="content">
+                    <p>«Проводили корпоративный турнир — всё организовано на высшем уровне. Спасибо команде!»</p>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="title-section__title">
+                    <h2 style="font-size: 1.4rem;">мама юной гольфистки</h2>
+                </div>
+                <div class="content">
+                    <p>«Дочка занимается в академии второй год. Прогресс невероятный, тренеры настоящие профессионалы»</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-------- подвал -------->
+<footer class="footer">
+
+    <div class="footer-line">
+        <div class="container">
+            <a href="#" class="footer-logo">◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br>гольф-клуб</a>
+        </div>
+    </div>
+    <div class="footer-green">
+        <div class="container">
+
+            <div class="nav-links">
+                <a href="#" class="active">главная</a>
+                <a href="About_us.html">о нас</a>
+                <a href="Services.html">услуги</a>
+                <a href="Golf_course.html">поле</a>
+                <a href="Contacts.html">контакты</a>
+                <a href="Member_Area.html">личный кабинет</a>
+            </div>
+
+            <div class="footer-social">
+                <a href="#" class="social-link" aria-label="SMS">
+                    <img src="https://cdn-icons-png.flaticon.com/128/7794/7794570.png" alt="SMS" width="28" height="28">
+                </a>
+                <a href="#" class="social-link" aria-label="Telegram">
+                    <img src="https://cdn-icons-png.flaticon.com/128/739/739260.png" alt="Telegram" width="28" height="28">
+                </a>
+            </div>
+
+            <p>© 2026 ПРОПОРЦИЯ гольф‑клуб</p>
+            <p>разработчик: Еремина Полина Сергеевна</p>
+
+        </div> 
+    </div>
+</footer>
+</body>
+</html>

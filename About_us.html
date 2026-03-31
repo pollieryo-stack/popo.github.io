@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гольф‑клуб</title>
+
+    <!-- для названия -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: #1a3b2a;
+            line-height: 1.5;
+            background-color: #FFF8F0;
+            font-size: 1.3rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ----- общие стили для заголовков ----- */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: #1a3b2a;
+            font-family: 'Kaisei Decol', serif;
+            line-height: 1.2;
+        }
+
+        .section-title--with-line {
+            border-bottom: 2px solid #1a3b2a;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .section-title--with-margin {
+            margin-bottom: 15px;
+        }
+
+        /* --------- одна кнопка для всех --------- */
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 30px;
+            padding: 10px 25px;
+            background-color: white;
+            color: #1a3b2a;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border: 1.5px solid #1a3b2a;
+            border-radius: 40px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            background-color: #1a3b2a;
+            color: white;
+        }
+
+        .btn-outline svg {
+            transition: transform 0.2s ease;
+        }
+
+        .btn-outline:hover svg {
+            transform: translateX(5px);
+        }
+
+
+        /* --------- шапка --------- */
+        .navbar {
+            padding: 12px 0;
+            border-bottom: 1px solid #1a3b2a;
+            background-color: #FCF7F4;
+            width: 100%;
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 550;        
+            letter-spacing: -0.5px;
+            color: #1a3b2a;
+            text-decoration: none;
+            font-family: 'Kaisei Decol', serif;
+        }
+
+        /* --------- навигация --------- */
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            color:#1a3b2a;
+            background-color: white; 
+            border: 2px solid #1a3b2a;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #1a3b2a;
+            color: white;
+        }
+
+        /* --------- баннер ---------*/
+                .hero {
+            position: relative;
+            height: 30vh;             
+            min-height: 330px;
+            background-image: url('images/golf_course7.jpg');
+            background-size: cover;
+            background-position: center 45%;
+        }
+
+                .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            transform: translateY(-50%);
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            max-width: 600px;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: white;
+            font-family: 'Kaisei Decol', serif;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+        /* --------- 1 слайд темный --------- */
+        .hero-about {
+            background-color: #1e3d2a;
+            color: #FFF8F0;
+            padding: 40px 0;
+        }
+
+        .hero-about h1 {
+            font-family: 'Kaisei Decol', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 28px;
+            color: #FFF8F0;
+            max-width: 720px;
+        }
+
+        .hero-about p {
+            font-family: 'Fors Regular', sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.85;
+            color: #FFF8F0;
+            font-weight: 300;
+            max-width: 600px;
+        }
+
+        /* --------- блок 2 история --------- */
+        .history-section {
+            background-color: #FFF8F0;
+            padding: 40px 0;
+        }
+
+        .history-section h2 {
+            font-family: 'Kaisei Decol', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: #1a3b2a;
+            line-height: 1.25;
+            margin-bottom: 24px;
+        }
+
+        .history-section p {
+            font-family: 'Fors Regular', sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.85;
+            color: #4a6a57;
+            font-weight: 300;
+            max-width: 640px;
+        }
+
+        .history-section p + p {
+            margin-top: 16px;
+        }
+        .history-flex {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .history-text {
+            flex: 1;
+        }
+
+        .history-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .history-image img {
+            width: 100%;  
+            max-width: 500px;
+            height: auto;
+            object-fit: contain;
+        }
+        /* --------- блок 3 хроника --------- */
+        .timeline-section {
+            background-color: #fff;
+            padding: 72px 0;
+        }
+
+        .tl-item {
+            display: grid;
+            grid-template-columns: 90px 1fr;
+            gap: 24px;
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(26, 59, 42, 0.1);
+        }
+
+        .tl-item:last-child {
+            border-bottom: none;
+        }
+
+        .tl-year {
+            font-family: 'Kaisei Decol', serif;
+            font-size: 1.6rem;
+            color: #1a3b2a;
+            padding-top: 2px;
+        }
+
+        .tl-title {
+            font-family: 'Fors Regular', serif;
+            text-transform: uppercase;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #335126;
+            letter-spacing: 0.02em;
+            margin-bottom: 8px;
+        }
+
+        /* --------- подвал --------- */
+        .footer {
+            margin-top: 100px;
+        }
+
+        /* зеленка с лого */
+        .footer-line {
+            border-top: 1px solid #1a3b2a;
+            padding: 15px 0 15px;
+            text-align: center;
+            background-color: white;
+        }
+
+        .footer-line .footer-logo {
+            font-family: 'Kaisei Decol', serif;
+            font-size: 2rem;
+            font-weight: 550;
+            letter-spacing: -0.5px;
+            color: #1a3b2a;
+            text-decoration: none;
+            line-height: 1.2;
+            display: inline-block;
+        }
+
+        .footer-green {
+            background: #1a3b2a;
+            padding: 30px 0 25px;
+        }
+
+        /* кружки в подвале */
+        .footer-green .nav-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .footer-green .nav-links a {
+            color: white;
+            background: transparent;
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: 0.2s;
+            border: 1px solid white;
+        }
+
+        .footer-green .nav-links a:hover,
+        .footer-green .nav-links a.active {
+            background: white;
+            color: #1a3b2a;
+            border-color: white;
+        }
+
+        /* соц сети */
+        .footer-social {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 20px 0 15px;
+        }
+
+        .social-link img {
+            filter: brightness(0) invert(1);
+            transition: opacity 0.2s;
+        }
+
+        .social-link img:hover {
+            opacity: 0.8;
+        }
+
+        .footer-green p {
+            text-align: center;
+            margin: 5px 0;
+            color: #c9e8c0;
+            font-size: 0.9rem;
+        }
+
+        /* --------- мобилка --------- */
+        @media (max-width: 900px) {
+            .hero { height: 30vh; }
+            .btn-outline {
+                font-size: 1rem;
+                padding: 10px 20px;
+            }
+            .hero-about h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar .container { 
+                flex-direction: column; 
+                gap: 10px; 
+            }
+            .nav-links { 
+                gap: 0.8rem; 
+                flex-wrap: wrap; 
+                justify-content: center; 
+            }
+            .nav-links a {
+                padding: 6px 15px;
+                font-size: 0.9rem;
+            }
+            .footer-green .nav-links {
+                gap: 0.8rem;
+                flex-wrap: wrap;
+            }
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .hero-about h1 {
+                font-size: 2rem;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+
+<!------------ шапка ------------->
+<nav class="navbar">
+    <div class="container">
+        <a href="#" class="logo">◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br>гольф-клуб</a>
+
+        <div class="nav-links">
+            <a href="index.html">главная</a>
+            <a href="#" class="active">о наc</a>
+            <a href="Services.html">услуги</a>
+            <a href="Golf_course.html">поле</a>
+            <a href="Contacts.html">контакты</a>
+            <a href="Member_Area.html">личный кабинет</a>
+        </div>
+    </div>
+</nav>
+
+<!------------ баннер ------------->
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">
+            
+        </h1>
+    </div>
+</section>
+
+<!-- заголовок и описание -->
+<section class="hero-about">
+    <div class="container">
+        <h1>Место, где гольф<br>становится образом жизни</h1>
+        <p>Гольф-клуб «ПРОПОРЦИЯ» — единственное 19-луночное поле во Владимирской области, входящее в ТОП-5 клубов России. Клуб открыт для всех — без порога входа.</p>
+    </div>
+</section>
+
+<!-- история с фото -->
+<section class="history-section">
+    <div style="max-width: 100%; margin: 0 auto; padding: 0 24px;">
+        <div class="history-flex">
+            <div class="history-image">
+                <img src="images/golf_course8.jpg">
+            </div>
+            <div class="history-text">
+                <h2>С 2015 года —<br>здесь начинается<br>настоящий гольф</h2>
+                <p>Клуб был основан группой энтузиастов с одной целью: доказать, что хороший гольф не должен быть только московской привилегией.</p>
+                <p>За 12 лет мы выросли с девяти лунок до полноценного чемпионского комплекса, запустили академию, открыли зал симуляторов и провели десятки турниров. Сегодня «ПРОПОРЦИЯ» — это место, куда возвращаются снова и снова.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- хроника -->
+<section class="timeline-section">
+    <div class="container">
+        <h2 class="section-title section-title--with-line" style="margin-bottom: 40px;">Хронология</h2>
+        
+        <div class="tl-item">
+            <div class="tl-year">2016</div>
+            <div>
+                <div class="tl-title">Основание клуба</div>
+                <div class="tl-desc">Открытие первого 9-луночного поля и тренировочного полигона во Владимирской области.</div>
+            </div>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-year">2017</div>
+            <div>
+                <div class="tl-title">Академия гольфа</div>
+                <div class="tl-desc">Запуск профессиональной школы. Первая детская группа — сегодня её выпускники играют в турнирах.</div>
+            </div>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-year">2019</div>
+            <div>
+                <div class="tl-title">19 лунок и первый «Кубок ПРОПОРЦИИ»</div>
+                <div class="tl-desc">Поле расширено до международного формата. Проведён первый открытый турнир клуба.</div>
+            </div>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-year">2021</div>
+            <div>
+                <div class="tl-title">Круглогодичная игра</div>
+                <div class="tl-desc">Открытие зала с гольф-симуляторами — теперь сезон не заканчивается никогда.</div>
+            </div>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-year">2024</div>
+            <div>
+                <div class="tl-title">ТОП‑5 России</div>
+                <div class="tl-desc">Вхождение в рейтинг пяти лучших гольф-клубов страны.</div>
+            </div>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-year">2026</div>
+            <div>
+                <div class="tl-title">Открытие сезона № 12</div>
+                <div class="tl-desc">Юбилейный сезон с обновлённой программой турниров, новым покрытием гринов и расширенной детской академией.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-------- подвал -------->
+<footer class="footer">
+    <div class="footer-line">
+        <div class="container">
+            <a href="#" class="footer-logo">◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br>гольф-клуб</a>
+        </div>
+    </div>
+    <div class="footer-green">
+        <div class="container">
+            <div class="nav-links">
+                <a href="index.html">главная</a>
+                <a href="#" class="active">о нас</a>
+                <a href="Services.html">услуги</a>
+                <a href="Golf_course.html">поле</a>
+                <a href="Contacts.html">контакты</a>
+                <a href="Member_Area.html">личный кабинет</a>
+            </div>
+
+            <div class="footer-social">
+                <a href="#" class="social-link" aria-label="SMS">
+                    <img src="https://cdn-icons-png.flaticon.com/128/7794/7794570.png" alt="SMS" width="28" height="28">
+                </a>
+                <a href="#" class="social-link" aria-label="Telegram">
+                    <img src="https://cdn-icons-png.flaticon.com/128/739/739260.png" alt="Telegram" width="28" height="28">
+                </a>
+            </div>
+
+            <p>© 2026 ПРОПОРЦИЯ гольф‑клуб</p>
+            <p>разработчик: Еремина Полина Сергеевна</p>
+        </div> 
+    </div>
+</footer>
+</body>
+</html>

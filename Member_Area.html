@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Гольф‑клуб</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&display=swap"
+    rel="stylesheet"
+    />
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: "Inter", "Segoe UI", sans-serif;
+        color: #1a3b2a;
+        background-color: #fcf7f4;
+        font-size: 1.1rem;
+        line-height: 1.5;
+    }
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+    .navbar {
+        padding: 12px 0;
+        border-bottom: 1px solid #1a3b2a;
+        background-color: #fcf7f4;
+    }
+    .navbar .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .logo {
+        font-size: 1.9rem;
+        font-weight: 550;
+        letter-spacing: -0.5px;
+        color: #1a3b2a;
+        text-decoration: none;
+        font-family: "Kaisei Decol", serif;
+    }
+    .nav-links {
+        display: flex;
+        gap: 15px;
+    }
+    .nav-links a {
+        padding: 8px 20px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 1.05rem;
+        color: #1a3b2a;
+        background-color: white;
+        border: 2px solid #1a3b2a;
+        transition: all 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+        background: #1a3b2a;
+        color: white;
+    }
+    .search {
+        width: 50%;
+        padding: 10px;
+    }
+    .search input {
+        width: 70%;
+        padding: 8px 12px;
+        border: 1px solid #1a3b2a;
+        border-radius: 20px 0 0 20px;
+        outline: none;
+        background: white;
+        font-size: 1rem;
+    }
+    .search button {
+        width: 28%;
+        padding: 8px 0;
+        background: #1a3b2a;
+        color: white;
+        border: 1px solid #1a3b2a;
+        border-radius: 0 20px 20px 0;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .search button:hover {
+        background: white;
+        color: #1a3b2a;
+    }
+    .page-content {
+        padding: 40px 0 80px;
+    }
+    .page-title {
+        font-family: "Kaisei Decol", serif;
+        font-size: 1.7rem;
+        font-weight: 500;
+        letter-spacing: -0.5px;
+        color: #1a3b2a;
+        margin-bottom: 40px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #1a3b2a;
+        display: inline-block;
+    }
+    .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 48px;
+        align-items: start;
+    }
+    .section-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #6a9c7a;
+        margin-bottom: 16px;
+    }
+
+    .auth-block {
+        background: white;
+        border: 1px solid #d4e4d4;
+        padding: 32px;
+    }
+    .auth-block h2 {
+        font-family: "Kaisei Decol", serif;
+        font-size: 1.6rem;
+        font-weight: 500;
+        color: #1a3b2a;
+        margin-bottom: 24px;
+    }
+    .field-group {
+        margin-bottom: 18px;
+    }
+    .field-label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #4a6b55;
+        margin-bottom: 6px;
+    }
+    .field-input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #c4d8c8;
+        background: #f8faf8;
+        color: #1a3b2a;
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.2s;
+        font-family: "Inter", sans-serif;
+        border-radius: 4px;
+    }
+    .field-input:focus {
+        border-color: #1a3b2a;
+        background: white;
+    }
+    .field-input::placeholder {
+        color: #aabcaf;
+    }
+    .field-error {
+        font-size: 0.8rem;
+        color: #ae4040;
+        margin-top: 4px;
+        display: none;
+    }
+    .field-error.show {
+        display: block;
+    }
+    .auth-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 8px;
+    }
+    .btn-login {
+        width: 100%;
+        padding: 12px;
+        background: #1a3b2a;
+        color: white;
+        border: none;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        border-radius: 4px;
+        transition: opacity 0.2s;
+    }
+    .btn-login:hover {
+        opacity: 0.85;
+    }
+    .btn-register {
+        width: 100%;
+        padding: 11px;
+        background: transparent;
+        color: #1a3b2a;
+        border: 1.5px solid #1a3b2a;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        border-radius: 4px;
+        transition: all 0.2s;
+    }
+    .btn-register:hover {
+        background: #1a3b2a;
+        color: white;
+    }
+    .auth-links {
+        margin-top: 14px;
+        text-align: center;
+    }
+    .auth-links a {
+        font-size: 0.88rem;
+        color: #6a9c7a;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+    }
+    .auth-divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 20px 0;
+    }
+    .auth-divider::before,
+    .auth-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #d4e4d4;
+    }
+    .auth-divider span {
+        font-size: 0.8rem;
+        color: #8aac8a;
+    }
+
+    .orders-block h2 {
+        font-family: "Kaisei Decol", serif;
+        font-size: 1.6rem;
+        font-weight: 500;
+        color: #1a3b2a;
+        margin-bottom: 24px;
+    }
+    .cart-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        border: 1px solid #d4e4d4;
+        background: #d4e4d4;
+    }
+    .cart-item {
+        background: white;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        transition: background 0.15s;
+    }
+    .cart-item:hover {
+        background: #f8fdf8;
+    }
+    .cart-item__info {
+        flex: 1;
+    }
+    .cart-item__name {
+        font-size: 1rem;
+        font-weight: 500;
+        color: #1a3b2a;
+        margin-bottom: 3px;
+    }
+    .cart-item__meta {
+        font-size: 0.8rem;
+        color: #7a9c85;
+    }
+    .cart-item__price {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1a3b2a;
+        min-width: 80px;
+        text-align: right;
+    }
+    .cart-item__remove {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 6px 10px;
+        color: #b0c8b8;
+        font-size: 1rem;
+        line-height: 1;
+        transition: color 0.2s;
+        border-radius: 4px;
+    }
+    .cart-item__remove:hover {
+        color: #ae4040;
+        background: #fde8e8;
+    }
+
+    .order-summary {
+        background: white;
+        border: 1px solid #d4e4d4;
+        border-top: none;
+        padding: 20px 20px 24px;
+    }
+    .summary-rows {
+        margin-bottom: 14px;
+    }
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        color: #5a7a65;
+        padding: 5px 0;
+        border-bottom: 1px solid #eef4ee;
+    }
+    .summary-row:last-child {
+        border-bottom: none;
+    }
+    .summary-total {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #1a3b2a;
+        padding: 14px 0 0;
+        border-top: 1.5px solid #1a3b2a;
+        margin-top: 6px;
+    }
+    .btn-submit {
+        display: block;
+        width: 100%;
+        margin-top: 18px;
+        padding: 13px;
+        background: #1a3b2a;
+        color: white;
+        border: none;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        transition: opacity 0.2s;
+        border-radius: 4px;
+    }
+    .btn-submit:hover {
+        opacity: 0.85;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 48px 24px;
+        color: #8aac8a;
+        background: white;
+        border: 1px solid #d4e4d4;
+    }
+    .empty-state__icon {
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+        opacity: 0.5;
+    }
+    .empty-state p {
+        font-size: 0.95rem;
+    }
+    .empty-state a {
+        color: #1a3b2a;
+    }
+
+    /* модалка оформления */
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(26, 59, 42, 0.45);
+        backdrop-filter: blur(2px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+    }
+    .modal-overlay.open {
+        opacity: 1;
+        pointer-events: all;
+    }
+    .modal {
+        background: white;
+        border: 1px solid #d4e4d4;
+        padding: 36px 32px;
+        width: 100%;
+        max-width: 440px;
+        transform: translateY(16px);
+        transition: transform 0.25s ease;
+    }
+    .modal-overlay.open .modal {
+        transform: translateY(0);
+    }
+    .modal__title {
+        font-family: "Kaisei Decol", serif;
+        font-size: 1.6rem;
+        font-weight: 500;
+        color: #1a3b2a;
+        margin-bottom: 6px;
+    }
+    .modal__subtitle {
+        font-size: 0.95rem;
+        color: #6a9c7a;
+        margin-bottom: 24px;
+        line-height: 1.5;
+    }
+    .modal__actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 22px;
+    }
+    .btn-modal-confirm {
+        flex: 1;
+        padding: 12px;
+        background: #1a3b2a;
+        color: white;
+        border: none;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        border-radius: 4px;
+        transition: opacity 0.2s;
+    }
+    .btn-modal-confirm:hover {
+        opacity: 0.85;
+    }
+    .btn-modal-cancel {
+        padding: 12px 20px;
+        background: transparent;
+        color: #1a3b2a;
+        border: 1.5px solid #1a3b2a;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        border-radius: 4px;
+        transition: all 0.2s;
+    }
+    .btn-modal-cancel:hover {
+        background: #f0ece6;
+    }
+
+    .toast {
+        position: fixed;
+        bottom: 32px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: #1a3b2a;
+        color: white;
+        padding: 12px 28px;
+        border-radius: 40px;
+        font-size: 1rem;
+        font-weight: 500;
+        opacity: 0;
+        transition: all 0.3s ease;
+        z-index: 999;
+        white-space: nowrap;
+    }
+    .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    .footer {
+        margin-top: 100px;
+    }
+    .footer-line {
+        border-top: 1px solid #1a3b2a;
+        padding: 15px 0;
+        text-align: center;
+        background-color: white;
+    }
+    .footer-logo {
+        font-family: "Kaisei Decol", serif;
+        font-size: 2rem;
+        font-weight: 550;
+        letter-spacing: -0.5px;
+        color: #1a3b2a;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .footer-green {
+        background: #1a3b2a;
+        padding: 30px 0 25px;
+    }
+    .footer-green .nav-links {
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+    .footer-green .nav-links a {
+        color: white;
+        background: transparent;
+        border: 1px solid white;
+    }
+    .footer-green .nav-links a:hover {
+        background: white;
+        color: #1a3b2a;
+    }
+    .footer-social {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        margin: 20px 0 15px;
+    }
+    .social-link img {
+        filter: brightness(0) invert(1);
+    }
+    .footer-green p {
+        text-align: center;
+        margin: 5px 0;
+        color: #c9e8c0;
+        font-size: 0.95rem;
+    }
+    @media (max-width: 900px) {
+        .two-col {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        }
+    }
+    @media (max-width: 600px) {
+        .navbar .container {
+        flex-direction: column;
+        gap: 10px;
+        }
+        .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        }
+    }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+    <div class="container">
+        <a href="Home_pages.html" class="logo"
+        >◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br />гольф-клуб</a
+        >
+        <div class="nav-links">
+        <a href="index.html">главная</a>
+        <a href="About_us.html">о нас</a>
+        <a href="Services.html">услуги</a>
+        <a href="Golf_course.html">поле</a>
+        <a href="Contacts.html">контакты</a>
+        <a href="Member_Area.html" class="active">личный кабинет</a>
+        </div>
+    </div>
+    </nav>
+
+    <div class="search">
+    <form action="/search" method="get">
+        <input type="text" name="query" placeholder="Поиск..." />
+        <button type="submit">Искать</button>
+    </form>
+    </div>
+
+    <div class="page-content">
+    <div class="container">
+        <h1 class="page-title">Личный кабинет</h1>
+        <div class="two-col">
+        <div>
+            <p class="section-label">Вход в аккаунт</p>
+            <div class="auth-block">
+            <h2>Добро пожаловать</h2>
+            <div class="field-group">
+                <label class="field-label" for="email">Электронная почта</label>
+                <input
+                class="field-input"
+                type="email"
+                id="email"
+                placeholder="example@mail.ru"
+                />
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="password">Пароль</label>
+                <input
+                class="field-input"
+                type="password"
+                id="password"
+                placeholder="••••••••"
+                />
+            </div>
+            <div class="auth-actions">
+                <button class="btn-login">Войти</button>
+                <div class="auth-divider"><span>или</span></div>
+                <button class="btn-register">Создать аккаунт</button>
+            </div>
+            <div class="auth-links"><a href="#">Забыли пароль?</a></div>
+            </div>
+        </div>
+
+        <div>
+            <p class="section-label">Оставленные заявки</p>
+            <div class="orders-block">
+            <h2>Ваша корзина</h2>
+            <div class="cart-list" id="cartList"></div>
+            <div class="empty-state" id="emptyState" style="display: none">
+                <div class="empty-state__icon">○</div>
+                <p>
+                Заявок пока нет.<br />Выберите услуги на странице
+                <a href="Services.html">услуг</a>.
+                </p>
+            </div>
+            <div
+                class="order-summary"
+                id="orderSummary"
+                style="display: none"
+            >
+                <div class="summary-rows" id="summaryRows"></div>
+                <div class="summary-total">
+                <span>Итого</span><span id="totalPrice">0 ₽</span>
+                </div>
+                <button class="btn-submit" id="submitBtn">
+                Оформить заявки →
+                </button>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- модалка только при оформлении -->
+    <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <div class="modal__title">Оформление заявок</div>
+        <div class="modal__subtitle">
+        Укажите телефон или почту — мы свяжемся с вами в течение одного
+        рабочего дня
+        </div>
+        <div class="field-group">
+        <label class="field-label" for="modalContact"
+            >Телефон или электронная почта</label
+        >
+        <input
+            class="field-input"
+            type="text"
+            id="modalContact"
+            placeholder="+7 900 000-00-00 или mail@example.ru"
+        />
+        <div class="field-error" id="contactError">
+            Пожалуйста, введите телефон или почту
+        </div>
+        </div>
+        <div class="modal__actions">
+        <button class="btn-modal-confirm" id="modalConfirm">
+            Отправить заявки
+        </button>
+        <button class="btn-modal-cancel" onclick="closeModal()">
+            Отмена
+        </button>
+        </div>
+    </div>
+    </div>
+
+    <footer class="footer">
+    <div class="footer-line">
+        <div class="container">
+        <a href="Home_pages.html" class="footer-logo"
+            >◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br />гольф-клуб</a
+        >
+        </div>
+    </div>
+    <div class="footer-green">
+        <div class="container">
+        <div class="nav-links">
+            <a href="index.html">главная</a
+            ><a href="About_us.html">о нас</a><a href="Services.html">услуги</a
+            ><a href="Golf_course.html">поле</a
+            ><a href="Contacts.html">контакты</a
+            ><a href="Member_Area.html" class="active">личный кабинет</a>
+        </div>
+        <div class="footer-social">
+            <a href="#" class="social-link"
+            ><img
+                src="https://cdn-icons-png.flaticon.com/128/7794/7794570.png"
+                width="28"
+                height="28"
+            /></a>
+            <a href="#" class="social-link"
+            ><img
+                src="https://cdn-icons-png.flaticon.com/128/739/739260.png"
+                width="28"
+                height="28"
+            /></a>
+        </div>
+        <p>© 2026 ПРОПОРЦИЯ гольф‑клуб</p>
+        <p>разработчик: Еремина Полина Сергеевна</p>
+        </div>
+    </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+    const CART_KEY = "proporciya_cart";
+    function getCart() {
+        try {
+        return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        } catch {
+        return [];
+        }
+    }
+    function saveCart(c) {
+        localStorage.setItem(CART_KEY, JSON.stringify(c));
+    }
+
+    function formatPrice(p) {
+        return !p || p === 0 ? "по запросу" : p.toLocaleString("ru-RU") + " ₽";
+    }
+
+    function removeItem(id) {
+        saveCart(getCart().filter((i) => i.id !== id));
+        renderCart();
+        showToast("Заявка удалена");
+    }
+
+    function renderCart() {
+        const cart = getCart();
+        const cartList = document.getElementById("cartList");
+        const emptyState = document.getElementById("emptyState");
+        const orderSummary = document.getElementById("orderSummary");
+        cartList.innerHTML = "";
+
+        if (cart.length === 0) {
+        cartList.style.display = "none";
+        emptyState.style.display = "block";
+        orderSummary.style.display = "none";
+        return;
+        }
+
+        cartList.style.display = "flex";
+        emptyState.style.display = "none";
+        orderSummary.style.display = "block";
+
+        let total = 0;
+        let summaryHTML = "";
+        cart.forEach((item) => {
+        total += item.price || 0;
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+                <div class="cart-item__info">
+                    <div class="cart-item__name">${item.name}</div>
+                    <div class="cart-item__meta">${item.meta}</div>
+                </div>
+                <span class="cart-item__price">${formatPrice(item.price)}</span>
+                <button class="cart-item__remove" title="Удалить" onclick="removeItem(${item.id})">✕</button>
+            `;
+        cartList.appendChild(div);
+        summaryHTML += `<div class="summary-row"><span>${item.name}</span><span>${formatPrice(item.price)}</span></div>`;
+        });
+
+        document.getElementById("summaryRows").innerHTML = summaryHTML;
+        document.getElementById("totalPrice").textContent =
+        total > 0 ? total.toLocaleString("ru-RU") + " ₽" : "по запросу";
+    }
+
+    document.getElementById("submitBtn").addEventListener("click", () => {
+        document.getElementById("modalContact").value = "";
+        document.getElementById("contactError").classList.remove("show");
+        document.getElementById("modalOverlay").classList.add("open");
+        setTimeout(() => document.getElementById("modalContact").focus(), 50);
+    });
+
+    function closeModal() {
+        document.getElementById("modalOverlay").classList.remove("open");
+    }
+    document
+        .getElementById("modalOverlay")
+        .addEventListener("click", function (e) {
+        if (e.target === this) closeModal();
+        });
+    document
+        .getElementById("modalContact")
+        .addEventListener("keydown", (e) => {
+        if (e.key === "Enter")
+            document.getElementById("modalConfirm").click();
+        });
+
+    document.getElementById("modalConfirm").addEventListener("click", () => {
+        const contact = document.getElementById("modalContact").value.trim();
+        if (!contact) {
+        document.getElementById("contactError").classList.add("show");
+        document.getElementById("modalContact").focus();
+        return;
+        }
+        saveCart([]);
+        closeModal();
+        renderCart();
+        showToast("Заявки отправлены! Мы свяжемся с вами.");
+    });
+
+    function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    renderCart();
+    </script>
+</body>
+</html>

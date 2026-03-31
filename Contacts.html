@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гольф‑клуб</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: #1a3b2a;
+            line-height: 1.5;
+            background-color: #FCF7F4;
+            font-size: 1.3rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* -------- общий заголовок секций -------- */
+        .section-heading {
+            font-family: 'Fors Regular', serif;
+            text-transform: uppercase;
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #335126;
+            letter-spacing: 0.02em;
+            margin: 30px 0 18px;
+        }
+
+        /* --------- шапка --------- */
+        .navbar {
+            padding: 12px 0;
+            border-bottom: 1px solid #1a3b2a;
+            background-color: #FCF7F4;
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 550;
+            letter-spacing: -0.5px;
+            color: #1a3b2a;
+            text-decoration: none;
+            font-family: 'Kaisei Decol', serif;
+        }
+
+        .nav-links { display: flex; gap: 15px; }
+
+        .nav-links a {
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            color: #1a3b2a;
+            background-color: white;
+            border: 2px solid #1a3b2a;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #1a3b2a;
+            color: white;
+        }
+
+        /* --------- секция 1--------- */
+        .contacts-section {
+            background-color: white;
+            padding: 20px 0 50px;
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .contacts-info__block {
+            margin-bottom: 28px;
+        }
+
+        .contacts-info__block:last-child {
+            margin-bottom: 0;
+        }
+
+        .contacts-info__label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #8aab8a;
+            margin-bottom: 6px;
+        }
+
+        .contacts-info__value {
+            font-size: 1.25rem;
+            color: #1a3b2a;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .contacts-info__value a {
+            color: #1a3b2a;
+            text-decoration: none;
+            border-bottom: 1px solid #c5d4c5;
+            transition: border-color 0.2s;
+        }
+
+        .contacts-info__value a:hover {
+            border-color: #1a3b2a;
+        }
+
+        .contacts-photo {
+            width: 100%;
+            height: 420px;
+            overflow: hidden;
+        }
+
+        .contacts-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* --------- секция 2--------- */
+        .hours-section {
+            background-color: #FCF7F4;
+            padding: 20px 0 50px;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .hours-photo {
+            width: 100%;
+            height: 420px;
+            overflow: hidden;
+        }
+
+        .hours-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hours-content h2 {
+            font-family: 'Fors Regular', serif;
+            text-transform: uppercase;
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #335126;
+            letter-spacing: 0.02em;
+            margin-bottom: 20px;
+        }
+
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .hours-table tr {
+            border-bottom: 1px solid #d5e0d5;
+        }
+
+        .hours-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .hours-table td {
+            padding: 11px 0;
+            font-size: 1.15rem;
+        }
+
+        .hours-table td:first-child {
+            color: #5a7a5a;
+            width: 55%;
+        }
+
+        .hours-table td:last-child {
+            color: #1a3b2a;
+            font-weight: 500;
+            text-align: right;
+        }
+
+        /* --------- карта --------- */
+        .map-section {
+            background-color: white;
+            padding: 20px 0 50px;
+        }
+
+        .map-wrapper {
+            width: 60%;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .map-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* --------- карточки как добраться --------- */
+        .route-section {
+            background-color: #FCF7F4;
+            padding: 20px 0 60px;
+        }
+
+        .route-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .route-card {
+            overflow: hidden;
+            height: 320px;
+        }
+
+        .route-card--text {
+            background: white;
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .route-card__title {
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: #1a3b2a;
+            line-height: 1.2;
+        }
+
+        .route-card__desc {
+            font-size: 1rem;
+            color: #5a7a5a;
+            line-height: 1.6;
+        }
+
+        .route-card--photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* --------- подвал --------- */
+        .footer { margin-top: 20px; }
+
+        .footer-line {
+            border-top: 1px solid #1a3b2a;
+            padding: 15px 0;
+            text-align: center;
+            background-color: white;
+        }
+
+        .footer-logo {
+            font-family: 'Kaisei Decol', serif;
+            font-size: 2rem;
+            font-weight: 550;
+            letter-spacing: -0.5px;
+            color: #1a3b2a;
+            text-decoration: none;
+            line-height: 1.2;
+            display: inline-block;
+        }
+
+        .footer-green {
+            background: #1a3b2a;
+            padding: 30px 0 25px;
+        }
+
+        .footer-green .nav-links {
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .footer-green .nav-links a {
+            color: white;
+            background: transparent;
+            border: 1px solid white;
+        }
+
+        .footer-green .nav-links a:hover,
+        .footer-green .nav-links a.active {
+            background: white;
+            color: #1a3b2a;
+            border-color: white;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 20px 0 15px;
+        }
+
+        .social-link img {
+            filter: brightness(0) invert(1);
+            transition: opacity 0.2s;
+        }
+
+        .social-link img:hover { opacity: 0.8; }
+
+        .footer-green p {
+            text-align: center;
+            margin: 5px 0;
+            color: #c9e8c0;
+            font-size: 0.95rem;
+        }
+
+        /* --------- мобилка --------- */
+        @media (max-width: 900px) {
+            .contacts-grid,
+            .hours-grid { grid-template-columns: 1fr; gap: 25px; }
+            .contacts-photo,
+            .hours-photo { height: 280px; }
+            .route-cards { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            .navbar .container { flex-direction: column; gap: 10px; }
+            .nav-links { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+            .footer-green .nav-links { gap: 1rem; flex-wrap: wrap; }
+            .route-cards { grid-template-columns: 1fr; }
+            .route-card { height: 260px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- шапка -->
+<nav class="navbar">
+    <div class="container">
+        <a href="#" class="logo">◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br>гольф-клуб</a>
+        <div class="nav-links">
+            <a href="index.html">главная</a>
+            <a href="About_us.html">о нас</a>
+            <a href="Services.html">услуги</a>
+            <a href="Golf_course.html">поле</a>
+            <a href="#" class="active">контакты</a>
+            <a href="Member_Area.html">личный кабинет</a>
+        </div>
+    </div>
+</nav>
+
+<!-- секция 1-->
+<section class="contacts-section">
+    <div class="container">
+        <h1 class="section-heading">Контакты</h1>
+        <div class="contacts-grid">
+
+            <div class="contacts-info">
+                <div class="contacts-info__block">
+                    <div class="contacts-info__label">адрес</div>
+                    <div class="contacts-info__value">
+                        Владимирская область, г.Владимир,<br>Заклязьменский, д.1, Пропорция
+                    </div>
+                </div>
+                <div class="contacts-info__block">
+                    <div class="contacts-info__label">телефон</div>
+                    <div class="contacts-info__value">
+                        <a href="tel:+79011111111">+7 (901) 111-11-11</a>
+                    </div>
+                </div>
+                <div class="contacts-info__block">
+                    <div class="contacts-info__label">электронная почта</div>
+                    <div class="contacts-info__value">
+                        <a href="mailto:proportion@gmail.com">proportion@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+             
+            <div class="contacts-photo">
+                <img src="images/map/golf_map4.webp">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- секция 2 -->
+<section class="hours-section">
+    <div class="container">
+        <div class="hours-grid">
+
+            <div class="hours-photo">
+                <img src="images/map/golf_map5.jpg">
+            </div>
+
+            <div class="hours-content">
+                <h2>Часы работы офиса</h2>
+                <table class="hours-table">
+                    <tr><td>Понедельник</td><td>08:00 — 17:00</td></tr>
+                    <tr><td>Вторник</td><td>08:00 — 17:00</td></tr>
+                    <tr><td>Среда</td><td>08:00 — 17:00</td></tr>
+                    <tr><td>Четверг</td><td>08:00 — 17:00</td></tr>
+                    <tr><td>Пятница</td><td>08:00 — 20:00</td></tr>
+                    <tr><td>Суббота</td><td>08:00 — 20:00</td></tr>
+                    <tr><td>Воскресенье</td><td>09:00 — 17:00</td></tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- карта -->
+<section class="map-section">
+    <div class="container">
+        <h2 class="section-heading">На карте</h2>
+        <div class="map-wrapper">
+            <img src="images/map/golf_map1.png">
+        </div>
+    </div>
+</section>
+
+<!-- как добраться -->
+<section class="route-section">
+    <div class="container">
+        <h2 class="section-heading">Как добраться</h2>
+        <div class="route-cards">
+            <div class="route-card route-card--text">
+                <div class="route-card__title">на машине</div>
+                <div class="route-card__desc">от центра Владимира 4км по Судогодскому шоссе, поворот в Заклязьменский, 3км по улице Зеленая.</div>
+            </div>
+            <div class="route-card route-card--photo">
+                <img src="images/map/golf_map2.png">
+            </div>
+            <div class="route-card route-card--text">
+                <div class="route-card__title">на автобусе</div>
+                <div class="route-card__desc"> Автобусы:  13с, 16с, 54 <br> Остановка Заклязьменский, далее прямо 1км
+                </div>
+            </div>
+            <div class="route-card route-card--photo">
+                <img src="images/map/golf_map3.png">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- подвал -->
+<footer class="footer">
+    <div class="footer-line">
+        <div class="container">
+            <a href="#" class="footer-logo">◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br>гольф-клуб</a>
+        </div>
+    </div>
+    <div class="footer-green">
+        <div class="container">
+            <div class="nav-links">
+                <a href="index.html">главная</a>
+                <a href="About_us.html">о нас</a>
+                <a href="Services.html">услуги</a>
+                <a href="Golf_course.html">поле</a>
+                <a href="#" class="active">контакты</a>
+                <a href="Member_Area.html">личный кабинет</a>
+            </div>
+            <div class="footer-social">
+                <a href="#" class="social-link" aria-label="SMS">
+                    <img src="https://cdn-icons-png.flaticon.com/128/7794/7794570.png" alt="SMS" width="28" height="28">
+                </a>
+                <a href="#" class="social-link" aria-label="Telegram">
+                    <img src="https://cdn-icons-png.flaticon.com/128/739/739260.png" alt="Telegram" width="28" height="28">
+                </a>
+            </div>
+            <p>© 2026 ПРОПОРЦИЯ гольф‑клуб</p>
+            <p>разработчик: Еремина Полина Сергеевна</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
