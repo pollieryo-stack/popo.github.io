@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Гольф‑клуб</title>
+    <title>Услуги — ПРОПОРЦИЯ гольф-клуб</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -162,6 +162,61 @@
         background: #1a3b2a;
         color: white;
       }
+      /* вторая строка — сортировка */
+      .filters-sort {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+        align-items: center;
+      }
+      .sort-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #6a9c7a;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        margin-right: 4px;
+      }
+      .sort-btn {
+        padding: 6px 18px;
+        border-radius: 50px;
+        font-size: 0.95rem;
+        font-family: "Inter", "Segoe UI", sans-serif;
+        color: #1a3b2a;
+        background-color: white;
+        border: 1.5px solid #c5d5cb;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .sort-btn:hover {
+        border-color: #1a3b2a;
+      }
+      .sort-btn.active {
+        background: #1a3b2a;
+        color: white;
+        border-color: #1a3b2a;
+      }
+      /* бейдж "популярное" */
+      .popular-badge {
+        display: none;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: #1a3b2a;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 20px;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
+      .service-card[data-popular="true"] .popular-badge {
+        display: inline;
+      }
       .services-section {
         padding-bottom: 60px;
       }
@@ -179,6 +234,7 @@
         transition:
           transform 0.25s ease,
           box-shadow 0.25s ease;
+        cursor: pointer;
       }
       .service-card:hover {
         transform: translateY(-4px);
@@ -252,7 +308,7 @@
         background-color: #1a3b2a;
         color: white;
       }
-      /* в корзине — зелёный фон, при ховере — красный (удалить) */
+
       .btn-outline.in-cart {
         background-color: #e8f5ee;
         color: #1a3b2a;
@@ -352,13 +408,305 @@
           justify-content: center;
         }
       }
+      /* --------- для планшета (768px - 1199px) --------- */
+      @media (min-width: 768px) and (max-width: 1199px) {
+          .container {
+              max-width: 960px;
+              padding: 0 20px;
+          }
+          
+          .navbar .container {
+              flex-direction: row;
+              justify-content: space-between;
+          }
+          
+          .logo {
+              font-size: 1.6rem;
+          }
+          
+          .nav-links a {
+              padding: 6px 16px;
+              font-size: 0.9rem;
+          }
+          
+          .cart-nav-btn {
+              padding: 6px 16px;
+              font-size: 0.9rem;
+          }
+          
+          /* поиск на планшете */
+          .search {
+              width: 60%;
+              max-width: 500px;
+              margin: 0 auto;
+              padding: 10px 20px;
+          }
+          
+          .search input {
+              width: 70%;
+              padding: 8px 14px;
+              font-size: 0.95rem;
+          }
+          
+          .search button {
+              width: 30%;
+              padding: 8px 0;
+              font-size: 0.95rem;
+          }
+          
+          .page-header h1 {
+              font-size: 2rem;
+          }
+          
+          .services-grid {
+              grid-template-columns: 1fr 1fr;
+              gap: 25px;
+          }
+          
+          .service-card__title {
+              font-size: 1.2rem;
+          }
+          
+          .service-card__desc {
+              font-size: 0.9rem;
+          }
+          
+          .service-card__price {
+              font-size: 1rem;
+          }
+          
+          .btn-outline {
+              padding: 6px 16px;
+              font-size: 0.9rem;
+          }
+          
+          .filter-btn {
+              padding: 6px 18px;
+              font-size: 0.95rem;
+          }
+          
+          .footer-green .nav-links a {
+              padding: 8px 18px;
+              font-size: 1rem;
+          }
+      }
+
+      /* --------- для телефона (до 767px) --------- */
+      @media (max-width: 767px) {
+          .container {
+              padding: 0 16px;
+          }
+          
+          .navbar .container {
+              flex-direction: column;
+              gap: 12px;
+          }
+          
+          .logo {
+              font-size: 1.5rem;
+              text-align: center;
+          }
+          
+          .nav-links {
+              gap: 8px;
+              flex-wrap: wrap;
+              justify-content: center;
+          }
+          
+          .nav-links a {
+              padding: 5px 12px;
+              font-size: 0.75rem;
+          }
+          
+          .cart-nav-btn {
+              padding: 5px 12px;
+              font-size: 0.75rem;
+          }
+          
+          /* поиск на телефоне — на всю ширину */
+          .search {
+              width: 100%;
+              max-width: 100%;
+              margin: 10px 0;
+              padding: 0 16px;
+          }
+          
+          .search form {
+              display: flex;
+              width: 100%;
+          }
+          
+          .search input {
+              flex: 1;
+              width: auto;
+              padding: 10px 14px;
+              font-size: 0.9rem;
+              border-radius: 30px 0 0 30px;
+          }
+          
+          .search button {
+              width: auto;
+              padding: 10px 20px;
+              font-size: 0.9rem;
+              border-radius: 0 30px 30px 0;
+              white-space: nowrap;
+          }
+          
+          .page-header h1 {
+              font-size: 1.6rem;
+          }
+          
+          .filters {
+              padding: 16px 0 24px;
+          }
+          
+          .filters-list {
+              gap: 8px;
+          }
+          
+          .filter-btn {
+              padding: 5px 14px;
+              font-size: 0.8rem;
+          }
+          
+          .filters-sort {
+              gap: 8px;
+              margin-top: 12px;
+              flex-wrap: wrap;
+          }
+          
+          .sort-label {
+              font-size: 0.7rem;
+          }
+          
+          .sort-btn {
+              padding: 4px 12px;
+              font-size: 0.75rem;
+          }
+          
+          .services-grid {
+              grid-template-columns: 1fr;
+              gap: 20px;
+          }
+          
+          .service-card__img {
+              height: 180px;
+          }
+          
+          .service-card__body {
+              padding: 16px 18px 20px;
+          }
+          
+          .service-card__tag {
+              font-size: 0.7rem;
+          }
+          
+          .service-card__title {
+              font-size: 1.2rem;
+              margin-bottom: 8px;
+          }
+          
+          .service-card__desc {
+              font-size: 0.85rem;
+          }
+          
+          .service-card__footer {
+              margin-top: 16px;
+              flex-wrap: wrap;
+          }
+          
+          .service-card__price {
+              font-size: 0.95rem;
+          }
+          
+          .btn-outline {
+              padding: 6px 14px;
+              font-size: 0.8rem;
+          }
+          
+          .footer-green .nav-links {
+              gap: 8px;
+              flex-wrap: wrap;
+          }
+          
+          .footer-green .nav-links a {
+              padding: 5px 12px;
+              font-size: 0.7rem;
+          }
+          
+          .footer-logo {
+              font-size: 1.3rem;
+          }
+          
+          .footer-social {
+              gap: 20px;
+          }
+          
+          .footer-green p {
+              font-size: 0.8rem;
+          }
+          
+          .toast {
+              font-size: 0.85rem;
+              padding: 10px 20px;
+              white-space: normal;
+              text-align: center;
+              width: 90%;
+          }
+      }
+
+      /* --------- для очень маленьких телефонов (до 480px) --------- */
+      @media (max-width: 480px) {
+          .nav-links a {
+              padding: 4px 10px;
+              font-size: 0.7rem;
+          }
+          
+          .cart-nav-btn {
+              padding: 4px 10px;
+              font-size: 0.7rem;
+          }
+          
+          .search input {
+              padding: 8px 12px;
+              font-size: 0.85rem;
+          }
+          
+          .search button {
+              padding: 8px 14px;
+              font-size: 0.85rem;
+          }
+          
+          .filter-btn {
+              padding: 4px 12px;
+              font-size: 0.7rem;
+          }
+          
+          .sort-btn {
+              padding: 3px 10px;
+              font-size: 0.7rem;
+          }
+          
+          .service-card__title {
+              font-size: 1.1rem;
+          }
+          
+          .service-card__price {
+              font-size: 0.9rem;
+          }
+          
+          .btn-outline {
+              padding: 5px 12px;
+              font-size: 0.75rem;
+          }
+      }
     </style>
   </head>
   <body>
     <nav class="navbar">
       <div class="container">
-        <a href="Home_pages.html" class="logo"
-          >◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br />гольф-клуб</a
+        <a href="index.html" class="logo"
+          >ПРОПОРЦИЯ <br />гольф-клуб</a
         >
         <div class="nav-links">
           <a href="index.html">главная</a>
@@ -366,8 +714,8 @@
           <a href="Services.html" class="active">услуги</a>
           <a href="Golf_course.html">поле</a>
           <a href="Contacts.html">контакты</a>
-          <a href="Member_Area.html" class="cart-nav-btn"
-            >корзина
+          <a href="Basket.html" class="cart-nav-btn"
+            >ваша корзина
             <span class="cart-badge" id="cartBadge" data-count="0">0</span></a
           >
         </div>
@@ -390,7 +738,7 @@
         <div class="filters-list">
           <button class="filter-btn active" data-filter="all">Все</button>
           <button class="filter-btn" data-filter="beginner">
-            Для начинающих
+            Для новичков
           </button>
           <button class="filter-btn" data-filter="experienced">
             Для опытных
@@ -406,13 +754,26 @@
             Абонемент
           </button>
         </div>
+        <div class="filters-sort">
+          <span class="sort-label">Сортировка:</span>
+          <button class="sort-btn active" data-sort="default">
+            По умолчанию
+          </button>
+          <button class="sort-btn" data-sort="price-asc">Цена ↑</button>
+          <button class="sort-btn" data-sort="price-desc">Цена ↓</button>
+          <button class="sort-btn" data-sort="popular">Популярное</button>
+        </div>
       </div>
     </div>
 
     <section class="services-section">
       <div class="container">
-        <div class="services-grid">
-          <div class="service-card" data-category="beginner">
+        <div class="services-grid" id="servicesGrid">
+          <div
+            class="service-card"
+            data-category="beginner"
+            data-popular="true"
+          >
             <img
               class="service-card__img"
               src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=800&q=80"
@@ -420,7 +781,9 @@
             />
             <div class="service-card__body">
               <div class="service-card__tag">Для начинающих</div>
-              <div class="service-card__title">Пробный урок</div>
+              <div class="service-card__title">
+                Пробный урок <span class="popular-badge">популярное</span>
+              </div>
               <div class="service-card__desc">
                 Первое знакомство с гольфом: правила, стойка, первый удар.
                 Инвентарь включён.
@@ -432,7 +795,7 @@
                   data-name="Пробный урок"
                   data-meta="Для начинающих · знакомство с игрой"
                   data-price="1500"
-                  onclick="toggleCart(this)"
+                  onclick="toggleCart(this, event)"
                 >
                   В корзину
                 </button>
@@ -460,7 +823,7 @@
                   data-name="Академия гольфа"
                   data-meta="Для начинающих · 8 занятий с тренером"
                   data-price="9000"
-                  onclick="toggleCart(this)"
+                  onclick="toggleCart(this, event)"
                 >
                   В корзину
                 </button>
@@ -468,7 +831,11 @@
             </div>
           </div>
 
-          <div class="service-card" data-category="experienced">
+          <div
+            class="service-card"
+            data-category="experienced"
+            data-popular="true"
+          >
             <img
               class="service-card__img"
               src="https://i.pinimg.com/1200x/e0/b3/37/e0b33763cb823dc0c8ea91a226d21c83.jpg"
@@ -476,7 +843,10 @@
             />
             <div class="service-card__body">
               <div class="service-card__tag">Для опытных</div>
-              <div class="service-card__title">Тренировка на симуляторе</div>
+              <div class="service-card__title">
+                Тренировка на симуляторе
+                <span class="popular-badge">популярное</span>
+              </div>
               <div class="service-card__desc">
                 Анализ ударов с разбором видео. Доступ к симуляторам мирового
                 класса круглый год.
@@ -488,7 +858,7 @@
                   data-name="Тренировка на симуляторе"
                   data-meta="Для опытных · 2 часа"
                   data-price="5000"
-                  onclick="toggleCart(this)"
+                  onclick="toggleCart(this, event)"
                 >
                   В корзину
                 </button>
@@ -516,7 +886,7 @@
                   data-name="Любительский турнир"
                   data-meta="Для опытных · соревнование на поле"
                   data-price="3000"
-                  onclick="toggleCart(this)"
+                  onclick="toggleCart(this, event)"
                 >
                   В корзину
                 </button>
@@ -524,7 +894,7 @@
             </div>
           </div>
 
-          <div class="service-card" data-category="pro">
+          <div class="service-card" data-category="pro" data-popular="true">
             <img
               class="service-card__img"
               src="https://i.pinimg.com/1200x/8f/5d/a9/8f5da93aae6d895c540e813b638643f9.jpg"
@@ -532,7 +902,9 @@
             />
             <div class="service-card__body">
               <div class="service-card__tag">Для профессионалов</div>
-              <div class="service-card__title">Кубок ПРОПОРЦИИ</div>
+              <div class="service-card__title">
+                Кубок ПРОПОРЦИИ <span class="popular-badge">популярное</span>
+              </div>
               <div class="service-card__desc">
                 Открытый турнир на 19-луночном поле международного уровня. Лунки
                 12–19 чемпионского класса.
@@ -544,7 +916,7 @@
                   data-name="Кубок ПРОПОРЦИИ"
                   data-meta="Для профессионалов · открытый турнир"
                   data-price="8000"
-                  onclick="toggleCart(this)"
+                  onclick="toggleCart(this, event)"
                 >
                   В корзину
                 </button>
@@ -574,7 +946,7 @@
                   data-name="VIP-доступ к закрытым мероприятиям"
                   data-meta="Для профессионалов · эксклюзив"
                   data-price="0"
-                  onclick="toggleCart(this)"
+                  onclick="toggleCart(this, event)"
                 >
                   В корзину
                 </button>
@@ -602,7 +974,7 @@
                   data-name="Международный женский день"
                   data-meta="Сезонные хиты · март 2026"
                   data-price="0"
-                  onclick="toggleCart(this)"
+                  onclick="toggleCart(this, event)"
                 >
                   В корзину
                 </button>
@@ -610,7 +982,11 @@
             </div>
           </div>
 
-          <div class="service-card" data-category="seasonal">
+          <div
+            class="service-card"
+            data-category="seasonal"
+            data-popular="true"
+          >
             <img
               class="service-card__img"
               src="https://i.pinimg.com/1200x/8f/11/f8/8f11f8cca069980184e8c5ab5aba671e.jpg"
@@ -618,7 +994,10 @@
             />
             <div class="service-card__body">
               <div class="service-card__tag">Сезонные хиты</div>
-              <div class="service-card__title">Семейные майские праздники</div>
+              <div class="service-card__title">
+                Семейные майские праздники
+                <span class="popular-badge">популярное</span>
+              </div>
               <div class="service-card__desc">
                 Насыщенная программа для всей семьи: детские мастер-классы,
                 пикник на поле, семейные соревнования.
@@ -630,7 +1009,7 @@
                   data-name="Семейные майские праздники"
                   data-meta="Сезонные хиты · май 2026"
                   data-price="0"
-                  onclick="toggleCart(this)"
+                  onclick="toggleCart(this, event)"
                 >
                   В корзину
                 </button>
@@ -638,7 +1017,7 @@
             </div>
           </div>
 
-          <div class="service-card" data-category="gear">
+          <div class="service-card" data-category="gear" data-popular="true">
             <img
               class="service-card__img"
               src="https://i.pinimg.com/736x/1c/9e/0d/1c9e0d006c4648b07155b30715a63d7c.jpg"
@@ -646,7 +1025,9 @@
             />
             <div class="service-card__body">
               <div class="service-card__tag">Снаряжение</div>
-              <div class="service-card__title">Прокат клюшек</div>
+              <div class="service-card__title">
+                Прокат клюшек <span class="popular-badge">популярное</span>
+              </div>
               <div class="service-card__desc">
                 Полный комплект клюшек от ведущих производителей. Для любого
                 уровня игры.
@@ -658,7 +1039,7 @@
                   data-name="Прокат клюшек"
                   data-meta="Снаряжение · 1 день"
                   data-price="800"
-                  onclick="toggleCart(this)"
+                  onclick="toggleCart(this, event)"
                 >
                   В корзину
                 </button>
@@ -686,7 +1067,7 @@
                   data-name="Экипировка и аксессуары"
                   data-meta="Снаряжение · одежда и аксессуары"
                   data-price="500"
-                  onclick="toggleCart(this)"
+                  onclick="toggleCart(this, event)"
                 >
                   В корзину
                 </button>
@@ -694,7 +1075,11 @@
             </div>
           </div>
 
-          <div class="service-card" data-category="subscription">
+          <div
+            class="service-card"
+            data-category="subscription"
+            data-popular="true"
+          >
             <img
               class="service-card__img"
               src="https://i.pinimg.com/736x/e9/3d/2b/e93d2b74715895953b195401d504f3fb.jpg"
@@ -702,7 +1087,10 @@
             />
             <div class="service-card__body">
               <div class="service-card__tag">Абонемент</div>
-              <div class="service-card__title">Абонемент «Стандарт»</div>
+              <div class="service-card__title">
+                Абонемент «Стандарт»
+                <span class="popular-badge">популярное</span>
+              </div>
               <div class="service-card__desc">
                 Неограниченный доступ к полю на сезон, скидки на тренировки и
                 приоритетная запись.
@@ -714,7 +1102,7 @@
                   data-name="Абонемент «Стандарт»"
                   data-meta="Абонемент · весь сезон"
                   data-price="45000"
-                  onclick="toggleCart(this)"
+                  onclick="toggleCart(this, event)"
                 >
                   В корзину
                 </button>
@@ -742,7 +1130,7 @@
                   data-name="Абонемент «Премиум»"
                   data-meta="Абонемент · всё включено"
                   data-price="90000"
-                  onclick="toggleCart(this)"
+                  onclick="toggleCart(this, event)"
                 >
                   В корзину
                 </button>
@@ -757,7 +1145,7 @@
       <div class="footer-line">
         <div class="container">
           <a href="index.html" class="footer-logo"
-            >◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br />гольф-клуб</a
+            >ПРОПОРЦИЯ <br />гольф-клуб</a
           >
         </div>
       </div>
@@ -795,7 +1183,6 @@
 
     <script>
       const CART_KEY = "proporciya_cart";
-
       function getCart() {
         try {
           return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
@@ -803,7 +1190,6 @@
           return [];
         }
       }
-
       function saveCart(c) {
         localStorage.setItem(CART_KEY, JSON.stringify(c));
       }
@@ -815,7 +1201,11 @@
         badge.dataset.count = count;
       }
 
-      function toggleCart(btn) {
+      function toggleCart(btn, event) {
+        if (event) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
         const name = btn.dataset.name;
         let cart = getCart();
         const idx = cart.findIndex((i) => i.name === name);
@@ -846,50 +1236,38 @@
         setTimeout(() => t.classList.remove("show"), 2000);
       }
 
-      function applyFilter(filterValue) {
-        const buttons = document.querySelectorAll(".filter-btn");
-        const cards = document.querySelectorAll(".service-card");
-        buttons.forEach((btn) => {
-          if (btn.dataset.filter === filterValue) {
-            btn.classList.add("active");
-          } else {
-            btn.classList.remove("active");
-          }
-        });
-        cards.forEach((card) => {
-          if (filterValue === "all" || card.dataset.category === filterValue) {
-            card.style.display = "";
-          } else {
-            card.style.display = "none";
-          }
-        });
-      }
+      let currentFilter = "all";
+      let currentSort = "default";
 
-      function getFilterFromURL() {
-        const urlParams = new URLSearchParams(window.location.search);
-        return urlParams.get("filter");
+      function applyFilterAndSort() {
+        const grid = document.getElementById("servicesGrid");
+        const cards = Array.from(grid.querySelectorAll(".service-card"));
+
+        // сначала применяем фильтр категории + популярность
+        cards.forEach((card) => {
+          const matchCategory =
+            currentFilter === "all" || card.dataset.category === currentFilter;
+          const matchPopular =
+            currentSort !== "popular" || card.dataset.popular === "true";
+          card.style.display = matchCategory && matchPopular ? "" : "none";
+        });
+
+        // сортировка по цене
+        if (currentSort === "price-asc" || currentSort === "price-desc") {
+          const visible = cards.filter((c) => c.style.display !== "none");
+          visible.sort((a, b) => {
+            const ap =
+              parseInt(a.querySelector("[data-price]")?.dataset.price) || 0;
+            const bp =
+              parseInt(b.querySelector("[data-price]")?.dataset.price) || 0;
+            return currentSort === "price-asc" ? ap - bp : bp - ap;
+          });
+          visible.forEach((card) => grid.appendChild(card));
+        }
       }
 
       window.addEventListener("DOMContentLoaded", () => {
         updateBadge();
-        const urlFilter = getFilterFromURL();
-        if (
-          urlFilter &&
-          [
-            "all",
-            "beginner",
-            "experienced",
-            "pro",
-            "seasonal",
-            "gear",
-            "subscription",
-          ].includes(urlFilter)
-        ) {
-          applyFilter(urlFilter);
-        } else {
-          applyFilter("all");
-        }
-
         const cart = getCart();
         document.querySelectorAll(".btn-outline[data-name]").forEach((btn) => {
           if (cart.find((i) => i.name === btn.dataset.name)) {
@@ -897,19 +1275,60 @@
             btn.textContent = "В корзине ✕";
           }
         });
-      });
 
-      document.querySelectorAll(".filter-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const filter = btn.dataset.filter;
-          applyFilter(filter);
-          const url = new URL(window.location.href);
-          if (filter === "all") {
-            url.searchParams.delete("filter");
-          } else {
-            url.searchParams.set("filter", filter);
-          }
-          window.history.pushState({}, "", url);
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlFilter = urlParams.get("filter");
+        const validFilters = [
+          "all",
+          "beginner",
+          "experienced",
+          "pro",
+          "seasonal",
+          "gear",
+          "subscription",
+        ];
+        if (urlFilter && validFilters.includes(urlFilter)) {
+          currentFilter = urlFilter;
+          document
+            .querySelectorAll(".filter-btn")
+            .forEach((b) => b.classList.remove("active"));
+          const matchBtn = document.querySelector(
+            `.filter-btn[data-filter="${urlFilter}"]`,
+          );
+          if (matchBtn) matchBtn.classList.add("active");
+          applyFilterAndSort();
+        }
+
+        // клик по карточке — переход на страницу услуги
+        document.querySelectorAll(".service-card").forEach((card) => {
+          card.addEventListener("click", (e) => {
+            if (e.target.closest(".btn-outline")) return; // кнопка — не переходим
+            window.location.href = "Card.html";
+          });
+        });
+
+        // фильтры категории
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document
+              .querySelectorAll(".filter-btn")
+              .forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentFilter = btn.dataset.filter;
+            applyFilterAndSort();
+          });
+        });
+
+        // сортировка
+        document.querySelectorAll(".sort-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document
+              .querySelectorAll(".sort-btn")
+              .forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentSort = btn.dataset.sort;
+            applyFilterAndSort();
+          });
         });
       });
     </script>

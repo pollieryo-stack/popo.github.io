@@ -386,7 +386,203 @@
                 font-size: 2rem;
             }
         }
-        
+        /* --------- для планшета (768px - 1199px) --------- */
+        @media (min-width: 768px) and (max-width: 1199px) {
+            .container {
+                max-width: 960px;
+                padding: 0 20px;
+            }
+            
+            .hero {
+                height: 25vh;
+                min-height: 300px;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-about h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-about p {
+                font-size: 1.1rem;
+                max-width: 100%;
+            }
+            
+            .history-flex {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .history-image img {
+                max-width: 100%;
+            }
+            
+            .history-text {
+                text-align: center;
+            }
+            
+            .history-section h2 {
+                font-size: 2rem;
+                text-align: center;
+            }
+            
+            .tl-year {
+                font-size: 1.4rem;
+            }
+            
+            .tl-title {
+                font-size: 1.3rem;
+            }
+            
+            .tl-desc {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .nav-links a {
+                padding: 6px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .footer-green .nav-links a {
+                padding: 8px 18px;
+                font-size: 1rem;
+            }
+        }
+
+        /* --------- для телефона (до 767px) --------- */
+        @media (max-width: 767px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .navbar .container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+                text-align: center;
+            }
+            
+            .nav-links {
+                gap: 8px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links a {
+                padding: 5px 12px;
+                font-size: 0.75rem;
+            }
+            
+            .hero {
+                height: 20vh;
+                min-height: 220px;
+            }
+            
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-content {
+                left: 5%;
+                right: 5%;
+            }
+            
+            .hero-about {
+                padding: 30px 0;
+            }
+            
+            .hero-about h1 {
+                font-size: 1.6rem;
+                margin-bottom: 16px;
+            }
+            
+            .hero-about p {
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+            
+            .history-section {
+                padding: 30px 0;
+            }
+            
+            .history-flex {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .history-text {
+                text-align: center;
+            }
+            
+            .history-section h2 {
+                font-size: 1.5rem;
+                margin-bottom: 16px;
+            }
+            
+            .history-section p {
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+            
+            .timeline-section {
+                padding: 40px 0;
+            }
+            
+            .tl-item {
+                grid-template-columns: 70px 1fr;
+                gap: 15px;
+                padding: 18px 0;
+            }
+            
+            .tl-year {
+                font-size: 1.2rem;
+            }
+            
+            .tl-title {
+                font-size: 1.1rem;
+            }
+            
+            .tl-desc {
+                font-size: 0.9rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+                margin-bottom: 25px !important;
+            }
+            
+            .footer-green .nav-links {
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+            
+            .footer-green .nav-links a {
+                padding: 5px 12px;
+                font-size: 0.7rem;
+            }
+            
+            .footer-logo {
+                font-size: 1.3rem;
+            }
+            
+            .footer-social {
+                gap: 20px;
+            }
+            
+            .footer-green p {
+                font-size: 0.8rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -394,7 +590,7 @@
 <!------------ шапка ------------->
 <nav class="navbar">
     <div class="container">
-        <a href="#" class="logo">◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br>гольф-клуб</a>
+        <a href="#" class="logo"> ПРОПОРЦИЯ <br>гольф-клуб</a>
 
         <div class="nav-links">
             <a href="index.html">главная</a>
@@ -499,7 +695,7 @@
 <footer class="footer">
     <div class="footer-line">
         <div class="container">
-            <a href="#" class="footer-logo">◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br>гольф-клуб</a>
+            <a href="#" class="footer-logo"> ПРОПОРЦИЯ <br>гольф-клуб</a>
         </div>
     </div>
     <div class="footer-green">

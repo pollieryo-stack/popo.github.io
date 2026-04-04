@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Гольф‑клуб</title>
+    <title>Гольф‑клуб — Контакты</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&display=swap" rel="stylesheet">
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=ваш_api_ключ&lang=ru_RU" type="text/javascript"></script>
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -212,16 +213,16 @@
         }
 
         .map-wrapper {
-            width: 60%;
+            width: 100%;
             margin: 0 auto;
             overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid #d4e4d4;
         }
 
-        .map-wrapper img {
+        #yandexMap {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+            height: 450px;
         }
 
         /* --------- карточки как добраться --------- */
@@ -350,6 +351,257 @@
             .route-cards { grid-template-columns: 1fr; }
             .route-card { height: 260px; }
         }
+        
+        /* --------- для планшета (768px - 1199px) --------- */
+        @media (min-width: 768px) and (max-width: 1199px) {
+            .container {
+                max-width: 960px;
+                padding: 0 20px;
+            }
+            
+            .navbar .container {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            
+            .logo {
+                font-size: 1.6rem;
+            }
+            
+            .nav-links a {
+                padding: 6px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .section-heading {
+                font-size: 1.8rem;
+                margin: 25px 0 15px;
+            }
+            
+            .contacts-grid,
+            .hours-grid {
+                gap: 35px;
+            }
+            
+            .contacts-photo,
+            .hours-photo {
+                height: 350px;
+            }
+            
+            .contacts-info__value {
+                font-size: 1.1rem;
+            }
+            
+            .hours-table td {
+                font-size: 1rem;
+                padding: 9px 0;
+            }
+            
+            .hours-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .route-card--text {
+                padding: 20px 18px;
+            }
+            
+            .route-card__title {
+                font-size: 1.3rem;
+            }
+            
+            .route-card__desc {
+                font-size: 0.9rem;
+            }
+            
+            #yandexMap {
+                height: 400px;
+            }
+            
+            .footer-green .nav-links a {
+                padding: 8px 18px;
+                font-size: 1rem;
+            }
+        }
+
+        /* --------- для телефона (до 767px) --------- */
+        @media (max-width: 767px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .navbar .container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+                text-align: center;
+            }
+            
+            .nav-links {
+                gap: 8px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links a {
+                padding: 5px 12px;
+                font-size: 0.75rem;
+            }
+            
+            .section-heading {
+                font-size: 1.5rem;
+                margin: 20px 0 12px;
+            }
+            
+            .contacts-section,
+            .hours-section,
+            .map-section,
+            .route-section {
+                padding: 15px 0 35px;
+            }
+            
+            .contacts-grid,
+            .hours-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .contacts-info__block {
+                margin-bottom: 20px;
+            }
+            
+            .contacts-info__label {
+                font-size: 0.75rem;
+                letter-spacing: 1px;
+            }
+            
+            .contacts-info__value {
+                font-size: 1rem;
+            }
+            
+            .contacts-photo,
+            .hours-photo {
+                height: 220px;
+            }
+            
+            .hours-content h2 {
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+            }
+            
+            .hours-table td {
+                font-size: 0.9rem;
+                padding: 8px 0;
+            }
+            
+            .hours-table td:first-child {
+                width: 50%;
+            }
+            
+            .map-wrapper {
+                border-radius: 8px;
+            }
+            
+            #yandexMap {
+                height: 300px;
+            }
+            
+            .route-cards {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .route-card {
+                height: auto;
+                min-height: 200px;
+            }
+            
+            .route-card--text {
+                padding: 20px;
+            }
+            
+            .route-card__title {
+                font-size: 1.3rem;
+            }
+            
+            .route-card__desc {
+                font-size: 0.9rem;
+            }
+            
+            .route-card--photo {
+                height: 200px;
+            }
+            
+            .footer-green .nav-links {
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+            
+            .footer-green .nav-links a {
+                padding: 5px 12px;
+                font-size: 0.7rem;
+            }
+            
+            .footer-logo {
+                font-size: 1.3rem;
+            }
+            
+            .footer-social {
+                gap: 20px;
+            }
+            
+            .footer-green p {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* --------- для очень маленьких телефонов (до 480px) --------- */
+        @media (max-width: 480px) {
+            .nav-links a {
+                padding: 4px 10px;
+                font-size: 0.7rem;
+            }
+            
+            .section-heading {
+                font-size: 1.3rem;
+            }
+            
+            .contacts-photo,
+            .hours-photo {
+                height: 180px;
+            }
+            
+            .contacts-info__value {
+                font-size: 0.9rem;
+            }
+            
+            .hours-content h2 {
+                font-size: 1.3rem;
+            }
+            
+            .hours-table td {
+                font-size: 0.8rem;
+                padding: 6px 0;
+            }
+            
+            #yandexMap {
+                height: 250px;
+            }
+            
+            .route-card__title {
+                font-size: 1.1rem;
+            }
+            
+            .route-card__desc {
+                font-size: 0.8rem;
+            }
+            
+            .route-card--photo {
+                height: 160px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -357,7 +609,7 @@
 <!-- шапка -->
 <nav class="navbar">
     <div class="container">
-        <a href="#" class="logo">◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br>гольф-клуб</a>
+        <a href="index.html" class="logo"> ПРОПОРЦИЯ <br>гольф-клуб</a>
         <div class="nav-links">
             <a href="index.html">главная</a>
             <a href="About_us.html">о нас</a>
@@ -397,7 +649,7 @@
             </div>
              
             <div class="contacts-photo">
-                <img src="images/map/golf_map4.webp">
+                <img src="images/map/golf_map4.webp" alt="Гольф клуб">
             </div>
 
         </div>
@@ -410,7 +662,7 @@
         <div class="hours-grid">
 
             <div class="hours-photo">
-                <img src="images/map/golf_map5.jpg">
+                <img src="images/map/golf_map5.jpg" alt="Гольф поле">
             </div>
 
             <div class="hours-content">
@@ -430,12 +682,12 @@
     </div>
 </section>
 
-<!-- карта -->
+<!-- карта с Яндекс.Картами -->
 <section class="map-section">
     <div class="container">
         <h2 class="section-heading">На карте</h2>
         <div class="map-wrapper">
-            <img src="images/map/golf_map1.png">
+            <div id="yandexMap"></div>
         </div>
     </div>
 </section>
@@ -450,7 +702,7 @@
                 <div class="route-card__desc">от центра Владимира 4км по Судогодскому шоссе, поворот в Заклязьменский, 3км по улице Зеленая.</div>
             </div>
             <div class="route-card route-card--photo">
-                <img src="images/map/golf_map2.png">
+                <img src="images/map/golf_map2.png" alt="Дорога на машине">
             </div>
             <div class="route-card route-card--text">
                 <div class="route-card__title">на автобусе</div>
@@ -458,7 +710,7 @@
                 </div>
             </div>
             <div class="route-card route-card--photo">
-                <img src="images/map/golf_map3.png">
+                <img src="images/map/golf_map3.png" alt="Остановка автобуса">
             </div>
         </div>
     </div>
@@ -468,7 +720,7 @@
 <footer class="footer">
     <div class="footer-line">
         <div class="container">
-            <a href="#" class="footer-logo">◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br>гольф-клуб</a>
+            <a href="index.html" class="footer-logo"> ПРОПОРЦИЯ <br>гольф-клуб</a>
         </div>
     </div>
     <div class="footer-green">
@@ -494,6 +746,32 @@
         </div>
     </div>
 </footer>
+
+<script>
+    // Ждём загрузки страницы и API
+    ymaps.ready(init);
+    
+    function init() {
+
+        var coords = [56.127946, 40.474104];
+        
+        var map = new ymaps.Map("yandexMap", {
+            center: coords,
+            zoom: 16,
+            controls: ['zoomControl', 'fullscreenControl']
+        });
+
+        var placemark = new ymaps.Placemark(coords, {
+            hintContent: 'Гольф-клуб "ПРОПОРЦИЯ"',
+            balloonContent: '<strong>Гольф-клуб "ПРОПОРЦИЯ"</strong><br>Владимирская область, г.Владимир,<br>Заклязьменский, д.1'
+        }, {
+            preset: 'islands#greenDotIcon',
+            iconColor: '#1a3b2a'
+        });
+        
+        map.geoObjects.add(placemark);
+    }
+</script>
 
 </body>
 </html>

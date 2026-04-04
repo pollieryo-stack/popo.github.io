@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пробный урок — ПРОПОРЦИЯ гольф-клуб</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: #1a3b2a;
+            line-height: 1.5;
+            background-color: #FCF7F4;
+            font-size: 1.3rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --------- шапка --------- */
+        .navbar {
+            padding: 12px 0;
+            border-bottom: 1px solid #1a3b2a;
+            background-color: #FCF7F4;
+            width: 100%;
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 550;        
+            letter-spacing: -0.5px;
+            color: #1a3b2a;
+            text-decoration: none;
+            font-family: 'Kaisei Decol', serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            color:#1a3b2a;
+            background-color: white; 
+            border: 2px solid #1a3b2a;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #1a3b2a;
+            color: white;
+        }
+
+        /* кнопка корзины в шапке с бейджем */
+        .cart-nav-btn {
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            color: #1a3b2a;
+            background-color: white;
+            border: 2px solid #1a3b2a;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cart-nav-btn:hover {
+            background: #1a3b2a;
+            color: white;
+        }
+        .cart-nav-btn:hover .cart-badge {
+            background: white;
+            color: #1a3b2a;
+        }
+        .cart-badge {
+            background: #1a3b2a;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .cart-badge[data-count="0"] {
+            display: none;
+        }
+
+        /* --------- стили для страницы товара --------- */
+        .product-section {
+            padding: 40px 0 60px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 52px;
+            align-items: start;
+        }
+
+        .product-main-img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            display: block;
+            border: 1px solid #d8e4d8;
+        }
+
+        .product-thumbs {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .product-thumb {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: border-color 0.2s;
+            flex-shrink: 0;
+        }
+        .product-thumb.active,
+        .product-thumb:hover {
+            border-color: #1a3b2a;
+        }
+
+        .product-tag {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: #6db88a;
+            margin-bottom: 10px;
+        }
+
+        .product-title {
+            font-family: "Kaisei Decol", serif;
+            font-size: 2rem;
+            font-weight: 500;
+            line-height: 1.2;
+            color: #1a3b2a;
+            margin-bottom: 6px;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a3b2a;
+            margin: 16px 0 6px;
+        }
+        .product-price-note {
+            font-size: 0.88rem;
+            color: #8aac8a;
+            margin-bottom: 24px;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #e0ece0;
+            margin: 22px 0;
+        }
+
+        .product-desc {
+            font-size: 1rem;
+            color: #4f4f4f;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .includes-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: #6a9c7a;
+            margin-bottom: 12px;
+        }
+        .includes-list {
+            list-style: none;
+            margin-bottom: 28px;
+        }
+        .includes-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.97rem;
+            color: #2a4a38;
+            padding: 5px 0;
+            border-bottom: 1px solid #eef4ee;
+        }
+        .includes-list li:last-child {
+            border-bottom: none;
+        }
+        .includes-list li::before {
+            content: "✓";
+            color: #5aab6e;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            min-width: 200px;
+            padding: 14px 24px;
+            background: #1a3b2a;
+            color: white;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: "Inter", sans-serif;
+            border-radius: 40px;
+            transition: opacity 0.2s;
+            text-align: center;
+        }
+        .btn-primary:hover {
+            opacity: 0.85;
+        }
+        .btn-primary.in-cart {
+            background: #e8f5ee;
+            color: #1a3b2a;
+            border: 1.5px solid #6db88a;
+        }
+        .btn-primary.in-cart:hover {
+            background: #fde8e8;
+            color: #ae4040;
+            border-color: #ae4040;
+        }
+
+        .product-details {
+            margin-top: 28px;
+            border: 1px solid #d8e4d8;
+            background: white;
+        }
+        .detail-row {
+            display: flex;
+            padding: 11px 16px;
+            border-bottom: 1px solid #eef4ee;
+            font-size: 0.92rem;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            width: 44%;
+            color: #7a9c85;
+            font-weight: 500;
+        }
+        .detail-value {
+            color: #1a3b2a;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #1a3b2a;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 500;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* --------- подвал --------- */
+        .footer {
+            margin-top: 100px;
+        }
+
+        .footer-line {
+            border-top: 1px solid #1a3b2a;
+            padding: 15px 0 15px;
+            text-align: center;
+            background-color: white;
+        }
+
+        .footer-line .footer-logo {
+            font-family: 'Kaisei Decol', serif;
+            font-size: 2rem;
+            font-weight: 550;
+            letter-spacing: -0.5px;
+            color: #1a3b2a;
+            text-decoration: none;
+            line-height: 1.2;
+            display: inline-block;
+        }
+
+        .footer-green {
+            background: #1a3b2a;
+            padding: 30px 0 25px;
+        }
+
+        .footer-green .nav-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .footer-green .nav-links a {
+            color: white;
+            background: transparent;
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: 0.2s;
+            border: 1px solid white;
+        }
+
+        .footer-green .nav-links a:hover,
+        .footer-green .nav-links a.active {
+            background: white;
+            color: #1a3b2a;
+            border-color: white;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 20px 0 15px;
+        }
+
+        .social-link img {
+            filter: brightness(0) invert(1);
+            transition: opacity 0.2s;
+        }
+
+        .social-link img:hover {
+            opacity: 0.8;
+        }
+
+        .footer-green p {
+            text-align: center;
+            margin: 5px 0;
+            color: #c9e8c0;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 900px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+        }
+        @media (max-width: 600px) {
+            .navbar .container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .nav-links {
+                gap: 0.6rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .product-title {
+                font-size: 1.6rem;
+            }
+        }
+        /* --------- для планшета (768px - 1199px) --------- */
+        @media (min-width: 768px) and (max-width: 1199px) {
+            .container {
+                max-width: 960px;
+                padding: 0 20px;
+            }
+            
+            .navbar .container {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            
+            .logo {
+                font-size: 1.6rem;
+            }
+            
+            .nav-links a,
+            .cart-nav-btn {
+                padding: 6px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .product-section {
+                padding: 30px 0 50px;
+            }
+            
+            .product-grid {
+                gap: 40px;
+            }
+            
+            .product-title {
+                font-size: 1.7rem;
+            }
+            
+            .product-price {
+                font-size: 1.7rem;
+            }
+            
+            .product-desc {
+                font-size: 0.95rem;
+            }
+            
+            .includes-list li {
+                font-size: 0.9rem;
+            }
+            
+            .detail-row {
+                font-size: 0.88rem;
+                padding: 10px 14px;
+            }
+            
+            .btn-primary {
+                padding: 12px 20px;
+                font-size: 0.95rem;
+            }
+            
+            .footer-green .nav-links a {
+                padding: 8px 18px;
+                font-size: 1rem;
+            }
+        }
+
+        /* --------- для телефона (до 767px) --------- */
+        @media (max-width: 767px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .navbar .container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+                text-align: center;
+            }
+            
+            .nav-links {
+                gap: 8px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links a,
+            .cart-nav-btn {
+                padding: 5px 12px;
+                font-size: 0.75rem;
+            }
+            
+            .product-section {
+                padding: 20px 0 40px;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .product-main-img {
+                aspect-ratio: 4/3;
+            }
+            
+            .product-thumb {
+                width: 60px;
+                height: 45px;
+            }
+            
+            .product-tag {
+                font-size: 0.7rem;
+                margin-bottom: 6px;
+            }
+            
+            .product-title {
+                font-size: 1.4rem;
+            }
+            
+            .product-price {
+                font-size: 1.5rem;
+                margin: 12px 0 4px;
+            }
+            
+            .product-price-note {
+                font-size: 0.8rem;
+                margin-bottom: 18px;
+            }
+            
+            .divider {
+                margin: 16px 0;
+            }
+            
+            .product-desc {
+                font-size: 0.9rem;
+                line-height: 1.6;
+                margin-bottom: 18px;
+            }
+            
+            .includes-title {
+                font-size: 0.75rem;
+                margin-bottom: 10px;
+            }
+            
+            .includes-list {
+                margin-bottom: 20px;
+            }
+            
+            .includes-list li {
+                font-size: 0.85rem;
+                padding: 4px 0;
+                gap: 8px;
+            }
+            
+            .product-actions {
+                gap: 10px;
+            }
+            
+            .btn-primary {
+                min-width: 100%;
+                padding: 12px 16px;
+                font-size: 0.9rem;
+                border-radius: 30px;
+            }
+            
+            .product-details {
+                margin-top: 20px;
+            }
+            
+            .detail-row {
+                flex-direction: column;
+                padding: 10px 14px;
+                gap: 4px;
+            }
+            
+            .detail-label {
+                width: 100%;
+                font-size: 0.75rem;
+            }
+            
+            .detail-value {
+                font-size: 0.88rem;
+            }
+            
+            .footer-green .nav-links {
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+            
+            .footer-green .nav-links a {
+                padding: 5px 12px;
+                font-size: 0.7rem;
+            }
+            
+            .footer-logo {
+                font-size: 1.3rem;
+            }
+            
+            .footer-social {
+                gap: 20px;
+            }
+            
+            .footer-green p {
+                font-size: 0.8rem;
+            }
+            
+            .toast {
+                font-size: 0.85rem;
+                padding: 10px 20px;
+                white-space: normal;
+                text-align: center;
+                width: 90%;
+                bottom: 20px;
+            }
+        }
+
+        /* --------- для очень маленьких телефонов (до 480px) --------- */
+        @media (max-width: 480px) {
+            .nav-links a,
+            .cart-nav-btn {
+                padding: 4px 10px;
+                font-size: 0.7rem;
+            }
+            
+            .product-title {
+                font-size: 1.2rem;
+            }
+            
+            .product-price {
+                font-size: 1.3rem;
+            }
+            
+            .product-desc {
+                font-size: 0.85rem;
+            }
+            
+            .includes-list li {
+                font-size: 0.8rem;
+            }
+            
+            .product-thumb {
+                width: 50px;
+                height: 38px;
+            }
+            
+            .detail-value {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- --------- шапка --------- -->
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo">◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br>гольф-клуб</a>
+        <div class="nav-links">
+            <a href="index.html">главная</a>
+            <a href="About_us.html">о нас</a>
+            <a href="Services.html" class="active">услуги</a>
+            <a href="Golf_course.html">поле</a>
+            <a href="Contacts.html">контакты</a>
+            <a href="Basket.html" class="cart-nav-btn">
+                ваша корзина
+                <span class="cart-badge" id="cartBadge" data-count="0">0</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- --------- контент страницы --------- -->
+<section class="product-section">
+    <div class="container">
+        <div class="product-grid">
+            <div class="product-gallery">
+                <img class="product-main-img" id="mainImg"
+                     src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=900&q=80"
+                     alt="Пробный урок гольф">
+                <div class="product-thumbs">
+                    <img class="product-thumb active"
+                         src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=200&q=70"
+                         onclick="switchImage(this, 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=900&q=80')"
+                         alt="">
+                    <img class="product-thumb"
+                         src="https://images.unsplash.com/photo-1592919505780-303950717480?w=200&q=70"
+                         onclick="switchImage(this, 'https://images.unsplash.com/photo-1592919505780-303950717480?w=900&q=80')"
+                         alt="">
+                    <img class="product-thumb"
+                         src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?w=200&q=70"
+                         onclick="switchImage(this, 'https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?w=900&q=80')"
+                         alt="">
+                </div>
+            </div>
+
+            <div class="product-info">
+                <div class="product-tag">Для начинающих</div>
+                <h1 class="product-title">Пробный урок</h1>
+
+                <div class="product-price">от 1 500 ₽</div>
+                <div class="product-price-note">за одно занятие · инвентарь включён</div>
+
+                <hr class="divider">
+
+                <p class="product-desc">
+                    Идеальное начало знакомства с гольфом. За 60 минут вы узнаете
+                    основные правила игры, освоите правильную стойку и сделаете свой
+                    первый удар под руководством опытного тренера. Никаких
+                    предварительных знаний и своего снаряжения не нужно — всё
+                    предоставит клуб.
+                </p>
+
+                <div class="includes-title">Что входит в урок</div>
+                <ul class="includes-list">
+                    <li>Индивидуальное занятие с тренером — 60 минут</li>
+                    <li>Аренда клюшек и мячей</li>
+                    <li>Доступ к тренировочной зоне driving range</li>
+                    <li>Инструктаж по правилам и этикету гольфа</li>
+                    <li>Разбор первых ударов с видеозаписью</li>
+                </ul>
+
+                <div class="product-actions">
+                    <button class="btn-primary" id="cartBtn"
+                            data-name="Пробный урок"
+                            data-meta="Для начинающих · знакомство с игрой"
+                            data-price="1500"
+                            onclick="toggleCart(this)">
+                        В корзину
+                    </button>
+                </div>
+
+                <div class="product-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Продолжительность</span>
+                        <span class="detail-value">60 минут</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Уровень</span>
+                        <span class="detail-value">Полный новичок</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Инвентарь</span>
+                        <span class="detail-value">Предоставляется клубом</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Место</span>
+                        <span class="detail-value">Тренировочная зона, открытое поле</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Возраст</span>
+                        <span class="detail-value">От 8 лет</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Доступность</span>
+                        <span class="detail-value">Ежедневно, 9:00–19:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<!-- --------- подвал --------- -->
+<footer class="footer">
+    <div class="footer-line">
+        <div class="container">
+            <a href="index.html" class="footer-logo">◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br>гольф-клуб</a>
+        </div>
+    </div>
+    <div class="footer-green">
+        <div class="container">
+            <div class="nav-links">
+                <a href="index.html">главная</a>
+                <a href="About_us.html">о нас</a>
+                <a href="Services.html" class="active">услуги</a>
+                <a href="Golf_course.html">поле</a>
+                <a href="Contacts.html">контакты</a>
+                <a href="Member_Area.html">личный кабинет</a>
+            </div>
+            <div class="footer-social">
+                <a href="#" class="social-link" aria-label="SMS">
+                    <img src="https://cdn-icons-png.flaticon.com/128/7794/7794570.png" alt="SMS" width="28" height="28">
+                </a>
+                <a href="#" class="social-link" aria-label="Telegram">
+                    <img src="https://cdn-icons-png.flaticon.com/128/739/739260.png" alt="Telegram" width="28" height="28">
+                </a>
+            </div>
+            <p>© 2026 ПРОПОРЦИЯ гольф‑клуб</p>
+            <p>разработчик: Еремина Полина Сергеевна</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const CART_KEY = "proporciya_cart";
+
+    function getCart() {
+        try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch { return []; }
+    }
+    function saveCart(c) { localStorage.setItem(CART_KEY, JSON.stringify(c)); }
+
+    function updateBadge() {
+        const badge = document.getElementById("cartBadge");
+        if (badge) {
+            const count = getCart().length;
+            badge.textContent = count;
+            badge.dataset.count = count;
+        }
+    }
+
+    function toggleCart(btn) {
+        const name = btn.dataset.name;
+        let cart = getCart();
+        const idx = cart.findIndex((i) => i.name === name);
+        if (idx === -1) {
+            cart.push({
+                name,
+                meta: btn.dataset.meta,
+                price: parseInt(btn.dataset.price) || 0,
+                id: Date.now(),
+            });
+            btn.classList.add("in-cart");
+            btn.textContent = "В корзине ✕";
+            showToast("Добавлено в корзину");
+        } else {
+            cart.splice(idx, 1);
+            btn.classList.remove("in-cart");
+            btn.textContent = "В корзину";
+            showToast("Удалено из корзины");
+        }
+        saveCart(cart);
+        updateBadge();
+    }
+
+    function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function switchImage(thumb, src) {
+        document.getElementById("mainImg").src = src;
+        document.querySelectorAll(".product-thumb").forEach(t => t.classList.remove("active"));
+        thumb.classList.add("active");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+        updateBadge();
+        const btn = document.getElementById("cartBtn");
+        const cart = getCart();
+        if (cart.find((i) => i.name === btn.dataset.name)) {
+            btn.classList.add("in-cart");
+            btn.textContent = "В корзине ✕";
+        }
+    });
+</script>
+
+</body>
+</html>

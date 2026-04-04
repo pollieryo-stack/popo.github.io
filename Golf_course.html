@@ -3,23 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Гольф‑клуб</title>
+    <title>Гольф‑клуб — Поле</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&display=swap" rel="stylesheet">
-    
+
     <style>
         * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
             font-family: 'Inter', 'Segoe UI', sans-serif;
             color: #1a3b2a;
-            background-color: #f0ece6;
+            line-height: 1.5;
+            background-color: #FCF7F4;
             font-size: 1.3rem;
         }
 
@@ -29,10 +30,32 @@
             padding: 0 24px;
         }
 
+        /* ----- общие стили для заголовков ----- */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: #1a3b2a;
+            font-family: 'Kaisei Decol', serif;
+            line-height: 1.2;
+        }
+
+        .section-title--with-line {
+            border-bottom: 2px solid #1a3b2a;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .section-title--with-margin {
+            margin-bottom: 15px;
+        }
+
+        /* --------- шапка --------- */
         .navbar {
             padding: 12px 0;
             border-bottom: 1px solid #1a3b2a;
             background-color: #FCF7F4;
+            width: 100%;
         }
 
         .navbar .container {
@@ -43,13 +66,14 @@
 
         .logo {
             font-size: 1.9rem;
-            font-weight: 550;
+            font-weight: 550;        
             letter-spacing: -0.5px;
             color: #1a3b2a;
             text-decoration: none;
             font-family: 'Kaisei Decol', serif;
         }
 
+        /* --------- навигация --------- */
         .nav-links {
             display: flex;
             gap: 15px;
@@ -60,8 +84,8 @@
             border-radius: 50px;
             text-decoration: none;
             font-size: 1.1rem;
-            color: #1a3b2a;
-            background-color: white;
+            color:#1a3b2a;
+            background-color: white; 
             border: 2px solid #1a3b2a;
             transition: all 0.2s;
         }
@@ -118,13 +142,11 @@
         }
 
         .legend-title {
-            font-family: 'Fors Regular', serif;
-            text-transform: uppercase;
+            font-family: 'Kaisei Decol', serif;
             font-size: 2.2rem;
-            font-weight: 700;
+            font-weight: 500;
             line-height: 1.2;
-            color: #335126;
-            letter-spacing: 0.02em;
+            color: #1a3b2a;
             margin-bottom: 32px;
         }
 
@@ -143,18 +165,12 @@
             padding-left: 0;
         }
 
-        .legend-row::before {
-            display: none;
-        }
-
         .legend-row__title {
-            font-family: 'Fors Regular', serif;
-            text-transform: uppercase;
+            font-family: 'Kaisei Decol', serif;
             font-size: 1.5rem;
-            font-weight: 700;
+            font-weight: 500;
             line-height: 1.2;
-            color: #335126;
-            letter-spacing: 0.02em;
+            color: #1a3b2a;
         }
 
         .legend-row__sub {
@@ -174,8 +190,8 @@
 
         .legend-row__desc {
             font-family: 'Inter', 'Segoe UI', sans-serif;
-            font-size: 1.3rem;
-            color: #1a3b2a;
+            font-size: 1rem;
+            color: #4f4f4f;
             line-height: 1.5;
             font-weight: 400;
         }
@@ -191,50 +207,19 @@
 
         .building-list li {
             font-family: 'Inter', 'Segoe UI', sans-serif;
-            font-size: 1.3rem;
-            color: #1a3b2a;
+            font-size: 1rem;
+            color: #4f4f4f;
             line-height: 1.5;
         }
 
         .building-abbr {
-            font-family: 'Fors Regular', serif;
-            text-transform: uppercase;
+            font-family: 'Kaisei Decol', serif;
             font-weight: 700;
-            color: #335126;
+            color: #1a3b2a;
             margin-right: 6px;
         }
 
-        /* ----- кнопка ----- */
-        .btn-outline {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 30px;
-            padding: 10px 25px;
-            background-color: white;
-            color: #1a3b2a;
-            text-decoration: none;
-            font-size: 1.1rem;
-            font-weight: 500;
-            border: 1.5px solid #1a3b2a;
-            border-radius: 40px;
-            transition: all 0.2s ease;
-        }
-
-        .btn-outline:hover {
-            background-color: #1a3b2a;
-            color: white;
-        }
-
-        .btn-outline svg {
-            transition: transform 0.2s ease;
-        }
-
-        .btn-outline:hover svg {
-            transform: translateX(5px);
-        }
-
-        /* ----- подвал ----- */
+        /* --------- подвал --------- */
         .footer {
             margin-top: 60px;
         }
@@ -278,6 +263,7 @@
             color: #1a3b2a;
             border-color: white;
         }
+
         .footer-social {
             display: flex;
             gap: 2rem;
@@ -321,12 +307,222 @@
                 gap: 10px;
             }
             .nav-links {
-                gap: 1.2rem;
+                gap: 1rem;
                 flex-wrap: wrap;
                 justify-content: center;
             }
             .page-header h1 {
                 font-size: 2.2rem;
+            }
+        }
+        /* --------- для планшета (768px - 1199px) --------- */
+        @media (min-width: 768px) and (max-width: 1199px) {
+            .container {
+                max-width: 960px;
+                padding: 0 20px;
+            }
+            
+            .navbar .container {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            
+            .logo {
+                font-size: 1.6rem;
+            }
+            
+            .nav-links a {
+                padding: 6px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .map-wrapper {
+                width: 85%;
+            }
+            
+            .legend-title {
+                font-size: 1.8rem;
+                margin-bottom: 24px;
+            }
+            
+            .legend-row__title {
+                font-size: 1.3rem;
+            }
+            
+            .legend-row__holes {
+                font-size: 1.1rem;
+            }
+            
+            .legend-row__desc {
+                font-size: 0.9rem;
+            }
+            
+            .building-list li {
+                font-size: 0.9rem;
+            }
+            
+            .footer-green .nav-links a {
+                padding: 8px 18px;
+                font-size: 1rem;
+            }
+        }
+
+        /* --------- для телефона (до 767px) --------- */
+        @media (max-width: 767px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .navbar .container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+                text-align: center;
+            }
+            
+            .nav-links {
+                gap: 8px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links a {
+                padding: 5px 12px;
+                font-size: 0.75rem;
+            }
+            
+            .page-header {
+                padding: 12px 0 8px;
+            }
+            
+            .page-header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .page-header p {
+                font-size: 0.9rem;
+                margin-top: 8px;
+            }
+            
+            .map-section {
+                padding: 20px 0 0;
+            }
+            
+            .map-wrapper {
+                width: 100%;
+            }
+            
+            .legend-section {
+                padding: 20px 0;
+            }
+            
+            .legend-title {
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+            }
+            
+            .legend-list {
+                gap: 0;
+            }
+            
+            .legend-row {
+                padding: 14px 0;
+            }
+            
+            .legend-row__title {
+                font-size: 1.2rem;
+            }
+            
+            .legend-row__sub {
+                flex-direction: column;
+                gap: 6px;
+            }
+            
+            .legend-row__holes {
+                font-size: 1rem;
+            }
+            
+            .legend-row__desc {
+                font-size: 0.85rem;
+            }
+            
+            .building-list {
+                margin-top: 4px;
+            }
+            
+            .building-list li {
+                font-size: 0.85rem;
+                margin-bottom: 6px;
+            }
+            
+            .building-abbr {
+                display: inline-block;
+                min-width: 32px;
+            }
+            
+            .footer-green .nav-links {
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+            
+            .footer-green .nav-links a {
+                padding: 5px 12px;
+                font-size: 0.7rem;
+            }
+            
+            .footer-logo {
+                font-size: 1.3rem;
+            }
+            
+            .footer-social {
+                gap: 20px;
+            }
+            
+            .footer-green p {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* --------- для очень маленьких телефонов (до 480px) --------- */
+        @media (max-width: 480px) {
+            .nav-links a {
+                padding: 4px 10px;
+                font-size: 0.7rem;
+            }
+            
+            .page-header h1 {
+                font-size: 1.4rem;
+            }
+            
+            .legend-title {
+                font-size: 1.3rem;
+            }
+            
+            .legend-row__title {
+                font-size: 1.1rem;
+            }
+            
+            .legend-row__holes {
+                font-size: 0.9rem;
+            }
+            
+            .legend-row__desc {
+                font-size: 0.8rem;
+            }
+            
+            .building-list li {
+                font-size: 0.8rem;
             }
         }
     </style>
@@ -336,7 +532,7 @@
 <!-- шапка -->
 <nav class="navbar">
     <div class="container">
-        <a href="index.html" class="logo">◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br>гольф-клуб</a>
+        <a href="index.html" class="logo"> ПРОПОРЦИЯ <br>гольф-клуб</a>
         <div class="nav-links">
             <a href="index.html">главная</a>
             <a href="About_us.html">о нас</a>
@@ -359,7 +555,7 @@
 <section class="map-section">
     <div class="container">
         <div class="map-wrapper">
-            <img src="images/map/golf_map.png">
+            <img src="images/map/golf_map.png" alt="Карта гольф поля">
         </div>
     </div>
 </section>
@@ -414,7 +610,7 @@
 <footer class="footer">
     <div class="footer-line">
         <div class="container">
-            <a href="index.html" class="footer-logo">◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br>гольф-клуб</a>
+            <a href="index.html" class="footer-logo"> ПРОПОРЦИЯ <br>гольф-клуб</a>
         </div>
     </div>
     <div class="footer-green">
@@ -429,10 +625,10 @@
             </div>
             <div class="footer-social">
                 <a href="#" class="social-link" aria-label="SMS">
-                    <img src="https://cdn-icons-png.flaticon.com/128/7794/7794570.png" width="28" height="28">
+                    <img src="https://cdn-icons-png.flaticon.com/128/7794/7794570.png" width="28" height="28" alt="SMS">
                 </a>
                 <a href="#" class="social-link" aria-label="Telegram">
-                    <img src="https://cdn-icons-png.flaticon.com/128/739/739260.png" width="28" height="28">
+                    <img src="https://cdn-icons-png.flaticon.com/128/739/739260.png" width="28" height="28" alt="Telegram">
                 </a>
             </div>
             <p>© 2026 ПРОПОРЦИЯ гольф‑клуб</p>

@@ -571,6 +571,220 @@
             }
         }
 
+        /* --------- для планшета (768px - 1199px) --------- */
+        @media (min-width: 768px) and (max-width: 1199px) {
+            .container {
+                max-width: 960px;
+                padding: 0 20px;
+            }
+            
+            .hero {
+                height: 60vh;
+                min-height: 450px;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+            
+            .two-columns-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+            
+            .item-media__wrap {
+                min-height: 400px;
+            }
+            
+            .item-media__card {
+                padding: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .nav-links a {
+                padding: 6px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .search {
+                max-width: 450px;
+                margin: 18px auto;
+            }
+            
+            .search input {
+                padding: 10px 16px;
+                font-size: 0.95rem;
+            }
+            
+            .search button {
+                padding: 10px 22px;
+                font-size: 0.95rem;
+            }
+            
+            .testimonial-card {
+                padding: 20px;
+            }
+        }
+
+        /* --------- для телефона (до 767px) --------- */
+        @media (max-width: 767px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .navbar .container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+                text-align: center;
+            }
+            
+            .nav-links {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links a {
+                padding: 6px 14px;
+                font-size: 0.85rem;
+            }
+            
+            .hero {
+                height: 50vh;
+                min-height: 380px;
+            }
+            
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-content {
+                left: 5%;
+                right: 5%;
+            }
+            
+            .two-columns-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .services-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .item-media__wrap {
+                flex-direction: column;
+                min-height: auto;
+            }
+            
+            .item-media__media,
+            .item-media--sm-media .item-media__media {
+                width: 100%;
+                height: 250px;
+            }
+            
+            .item-media__card,
+            .item-media--sm-media .item-media__card {
+                width: 100%;
+                height: auto;
+                padding: 1.2rem;
+            }
+            
+            .item-media--reverse .item-media__wrap {
+                flex-direction: column;
+            }
+            
+            .btn-outline {
+                font-size: 0.9rem;
+                padding: 8px 18px;
+                margin-top: 20px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .footer-green .nav-links {
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+            
+            .footer-green .nav-links a {
+                padding: 6px 14px;
+                font-size: 0.8rem;
+            }
+            
+            .footer-logo {
+                font-size: 1.3rem;
+            }
+            
+            .footer-social {
+                gap: 20px;
+            }
+            
+            .search {
+                width: 100%;
+                max-width: 100%;
+                margin: 15px auto;
+                padding: 0 16px;
+            }
+            
+            .search form {
+                display: flex;
+                width: 100%;
+            }
+            
+            .search input {
+                flex: 1;
+                padding: 10px 14px;
+                font-size: 0.9rem;
+                border-radius: 30px 0 0 30px;
+            }
+            
+            .search button {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+                border-radius: 0 30px 30px 0;
+                white-space: nowrap;
+            }
+            
+            .testimonial-card {
+                padding: 18px;
+            }
+            
+            .testimonial-card .content p {
+                font-size: 0.95rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -578,7 +792,7 @@
 <!------------ шапка ------------->
 <nav class="navbar">
     <div class="container">
-        <a href="#" class="logo">◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br>гольф-клуб</a>
+        <a href="#" class="logo"> ПРОПОРЦИЯ <br>гольф-клуб</a>
 
         <div class="nav-links">
             <a href="#" class="active">главная</a>
@@ -598,6 +812,7 @@
         <button type="submit">Искать</button>
     </form>
 </div>
+
 <!------------ баннер ------------->
 <section class="hero">
     <div class="hero-content">
@@ -806,24 +1021,15 @@
                     <p>«Проводили корпоративный турнир — всё организовано на высшем уровне. Спасибо команде!»</p>
                 </div>
             </div>
-            <div class="testimonial-card">
-                <div class="title-section__title">
-                    <h2 style="font-size: 1.4rem;">мама юной гольфистки</h2>
-                </div>
-                <div class="content">
-                    <p>«Дочка занимается в академии второй год. Прогресс невероятный, тренеры настоящие профессионалы»</p>
-                </div>
-            </div>
         </div>
     </div>
 </section>
 
 <!-------- подвал -------->
 <footer class="footer">
-
     <div class="footer-line">
         <div class="container">
-            <a href="#" class="footer-logo">◯⃝ ⃞ ⃟ ПРОПОРЦИЯ <br>гольф-клуб</a>
+            <a href="#" class="footer-logo"> ПРОПОРЦИЯ <br>гольф-клуб</a>
         </div>
     </div>
     <div class="footer-green">
